@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-02",
+  "note": "Indicative for structure D in the base case (SOP 2031 Q1). Durations shift with structure and regulatory scenario. Standards are applied conceptually; no certification or validation has been performed.",
+  "gates": [
+    {"id": "G0", "name": "Concept and feasibility", "window": "2027 Q1–Q2", "spend": "< $3m", "activities": ["Customer validation study (see Market)", "Trademark clearance", "Regulatory counsel opinion on Scenario A path and BIS rule", "Partner discussions under NDA (no commitments)"],
+      "standards": [], "criteria": ["≥ 30% of qualified metro respondents state purchase intent at the model's required MSRP in a price-ladder test (n ≥ 2,000)", "Written fleet letters of intent for ≥ 3,000 units/yr (non-binding)", "Counsel confirms no BIS or tariff barrier for the proposed sourcing"],
+      "stop": "Required MSRP above validated willingness-to-pay by > 10%, or no partner willing to discuss structure C."},
+    {"id": "G1", "name": "Requirements definition", "window": "2027 Q3–Q4", "spend": "$10–20m", "activities": ["Product requirements document frozen", "Architecture selection", "Target cost tear-down vs Kia Ray EV / Zhiguang EV", "Preliminary DFMEA"],
+      "standards": ["DFMEA (AIAG-VDA)", "ISO 26262 item definition and HARA", "ISO/SAE 21434 TARA"], "criteria": ["Target cost within 5% of the cost needed for the validated price", "CAE shows a feasible path to FMVSS 208/214/216a with mass ≤ budget"],
+      "stop": "Target cost gap > 10% with no credible reduction plan."},
+    {"id": "G2", "name": "Architecture and design development", "window": "2028", "spend": "$80–150m", "activities": ["Design freeze (exterior, interior)", "Supplier sourcing RFQs", "Battery supply agreement (non-China cells or compliant)", "Plant or partner slot decision"],
+      "standards": ["APQP phase 1–2", "IATF 16949 supplier selection criteria"], "criteria": ["Binding quotes cover ≥ 80% of BOM value within target", "Funding secured through G4"],
+      "stop": "Quoted BOM > target by > 7%, or funding not secured."},
+    {"id": "G3", "name": "Engineering validation prototypes (EVT)", "window": "2029", "spend": "$120–200m", "activities": ["EVT builds (~40 vehicles)", "Development crash tests", "Thermal and range validation"],
+      "standards": ["ISO 26262 system/hardware/software development", "UN 38.3 battery testing", "FMVSS 305a"], "criteria": ["Development crash results meet FMVSS with margin", "Consumption ≤ 260 Wh/mi label-equivalent"],
+      "stop": "Structural redesign needed that breaks cost or timing."},
+    {"id": "G4", "name": "Design validation (DVT) and tooling release", "window": "2029 Q3–2030 Q2", "spend": "Tooling $170m + facility $400m", "activities": ["DVT builds on soft tools", "Tooling kick-off", "Plant build-out", "Service network design"],
+      "standards": ["APQP phase 3", "PFMEA", "Control plans"], "criteria": ["All DVT test plans passed", "Signed demand ≥ 60% of year-1 volume (fleet + reservations with deposits)"],
+      "stop": "Signed demand below threshold → do not release tooling."},
+    {"id": "G5", "name": "Production validation (PVT) and certification", "window": "2030 Q3–Q4", "spend": "Included above", "activities": ["PVT builds on production tools", "Compliance testing and self-certification", "EPA certificate / labeling", "BIS declarations of conformity", "Recall and early-warning reporting systems"],
+      "standards": ["PPAP (all suppliers)", "FMVSS self-certification (49 CFR 567)", "49 CFR 573/579 readiness"], "criteria": ["PPAP approved for 100% of parts", "First-pass yield ≥ 90%"],
+      "stop": "Compliance failure without fix inside 2 quarters."},
+    {"id": "G6", "name": "Start of production and service readiness", "window": "2031 Q1", "spend": "Working capital", "activities": ["SOP and ramp", "Parts depots stocked", "Service partners trained"],
+      "standards": ["IATF 16949 certification of plant (target)"], "criteria": ["Ramp ≥ 40% of steady rate in year 1", "Parts availability ≥ 95% next-day in served metros"],
+      "stop": "—"},
+    {"id": "G7", "name": "Post-launch monitoring", "window": "2031 onward", "spend": "Sustaining", "activities": ["Field quality and warranty analytics", "Cybersecurity monitoring", "Derivative-model decision reviews"],
+      "standards": ["UN R155/R156 practices (voluntary in US)", "ISO/SAE 21434 operations"], "criteria": ["Warranty cost ≤ 3% of revenue", "Steady-state EBIT ≥ 0 by year 3"],
+      "stop": "Two consecutive years of negative contribution → wind down with service continuity plan."}
+  ],
+  "family": [
+    {"id": "small", "name": "Small", "summary": "Compact personal transportation", "contingent": ["Van reaches steady-state EBIT ≥ 0", "Shared front structure and e-drive validated by CAE", "Separate demand study"]},
+    {"id": "pickup", "name": "Pickup", "summary": "Small, practical utility vehicle", "contingent": ["Fleet demand evidenced by signed LOIs", "Frame/unibody feasibility study (Van platform not assumed)", "Competitive response to Slate Truck assessed"]},
+    {"id": "wagon", "name": "Wagon", "summary": "Flexible family transportation", "contingent": ["Van customer data shows family use", "Third-row or extended-body crash feasibility", "Capacity available in Van plant"]}
+  ]
+}

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Unit tests (engine, accounting identities, TCO, source integrity)
+        run: npm test
+      - name: Reports contain no unresolved placeholders
+        run: "! grep -R --include=*.html --exclude=12-technical-documentation.html -n '{{[a-z_]*}}' site/reports"

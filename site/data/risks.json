@@ -1,0 +1,179 @@
+{
+  "asOf": "2026-12-02",
+  "scale": "Likelihood and impact scored 1 (low) to 5 (high). Score = L × I.",
+  "risks": [
+    {
+      "id": "R01",
+      "category": "Economics",
+      "risk": "Required price exceeds what buyers will pay for a small, short-range van from an unknown brand",
+      "likelihood": 5,
+      "impact": 5,
+      "evidence": "Model: required MSRP $28.9k–$40.3k across structures vs a $14,995–18,995 aspiration; Bolt LT is $28,995 (S20)",
+      "mitigation": "Partner-led structure (C); fleet-anchored volume; stop at Gate 1 if validated willingness-to-pay is < required MSRP",
+      "owner": "Venture lead",
+      "status": "Open – likely fatal"
+    },
+    {
+      "id": "R02",
+      "category": "Economics",
+      "risk": "Volume never reaches break-even (40k/yr in base structure D; Slate cites ~80k)",
+      "likelihood": 5,
+      "impact": 5,
+      "evidence": "Model break-even volume vs SOM of ~18.7k (S19)",
+      "mitigation": "Shared-plant structure, fleet contracts before tooling commitment",
+      "owner": "Venture lead",
+      "status": "Open"
+    },
+    {
+      "id": "R03",
+      "category": "Regulatory",
+      "risk": "No federal vehicle class between LSV (≤25 mph, <3,000 lb GVWR) and full FMVSS passenger vehicle",
+      "likelihood": 5,
+      "impact": 4,
+      "evidence": "49 CFR 571.3/571.500 (S28); no kei/small-vehicle rulemaking found (S29)",
+      "mitigation": "Plan on Scenario A; treat Scenario B as advocacy, not a plan",
+      "owner": "Regulatory counsel",
+      "status": "Open"
+    },
+    {
+      "id": "R04",
+      "category": "Trade",
+      "risk": "Tariff regime shifts (232, 301, successor authorities) change landed cost of parts and batteries",
+      "likelihood": 4,
+      "impact": 4,
+      "evidence": "IEEPA tariffs struck down Feb 2026 (S01); new Section 301 duties from July 2026 under challenge (S02)",
+      "mitigation": "USMCA-qualifying sourcing; scenario-tested BOM; avoid single-country battery dependency",
+      "owner": "Supply chain",
+      "status": "Open"
+    },
+    {
+      "id": "R05",
+      "category": "Regulatory",
+      "risk": "BIS connected-vehicle rule excludes Chinese-linked software/hardware and Chinese-linked manufacturers",
+      "likelihood": 5,
+      "impact": 4,
+      "evidence": "Software prohibitions from MY2027, hardware from MY2030 (S07, S08)",
+      "mitigation": "Non-Chinese VCS/ADS stack from day one; legal review of any licensed architecture",
+      "owner": "Regulatory counsel",
+      "status": "Open"
+    },
+    {
+      "id": "R06",
+      "category": "Market",
+      "risk": "Buyers distrust an unfamiliar car company (service, resale, survival)",
+      "likelihood": 4,
+      "impact": 5,
+      "evidence": "Start-up failures; Cox: willingness rises to 76% only with a US-automaker partner (S12)",
+      "mitigation": "Partner-backed warranty and service network; transparent parts pricing; escrowed warranty reserve",
+      "owner": "Brand",
+      "status": "Open"
+    },
+    {
+      "id": "R07",
+      "category": "Market",
+      "risk": "'Unbranded' is not a meaningful purchase driver; buyers choose on price, range and dealer access",
+      "likelihood": 3,
+      "impact": 4,
+      "evidence": "No validated research; MUJI Car 1000 was a 1,000-unit limited run (S37)",
+      "mitigation": "Test the proposition explicitly in the validation study; do not rely on it for volume",
+      "owner": "Research",
+      "status": "Open"
+    },
+    {
+      "id": "R08",
+      "category": "Engineering",
+      "risk": "Tall, narrow body struggles with side-pole, small-overlap and roof-crush performance at target mass and cost",
+      "likelihood": 3,
+      "impact": 5,
+      "evidence": "FMVSS 214, 216a; IIHS ratings expected by buyers",
+      "mitigation": "CAE crash studies at Gate 1; budget mass for structure",
+      "owner": "Engineering",
+      "status": "Open"
+    },
+    {
+      "id": "R09",
+      "category": "Engineering",
+      "risk": "Range on highway shorter than label due to frontal area",
+      "likelihood": 3,
+      "impact": 3,
+      "evidence": "Engineering estimate 255 Wh/mi; not tested",
+      "mitigation": "Aero development; honest range communication",
+      "owner": "Engineering",
+      "status": "Open"
+    },
+    {
+      "id": "R10",
+      "category": "Retail",
+      "risk": "State franchise laws block direct sales in roughly 14–28 states",
+      "likelihood": 5,
+      "impact": 3,
+      "evidence": "S36",
+      "mitigation": "Hybrid model: direct where legal, independent service partners/dealers elsewhere",
+      "owner": "Retail",
+      "status": "Open"
+    },
+    {
+      "id": "R11",
+      "category": "Capital",
+      "risk": "$0.6–2.7 billion of equity required before profitability, if ever",
+      "likelihood": 5,
+      "impact": 5,
+      "evidence": "Model total equity by structure",
+      "mitigation": "Stage-gated capital; do not fund tooling until Gate 3 criteria met",
+      "owner": "Finance",
+      "status": "Open"
+    },
+    {
+      "id": "R12",
+      "category": "Legal",
+      "risk": "Descriptive name 'Simple Car' is weak and potentially conflicting (live SIMPLECAR mark, Class 39)",
+      "likelihood": 4,
+      "impact": 3,
+      "evidence": "S42 (aggregator; TSDR not inspected)",
+      "mitigation": "Professional clearance search in Class 12/35/37/39; keep name provisional",
+      "owner": "Counsel",
+      "status": "Open"
+    },
+    {
+      "id": "R13",
+      "category": "Competition",
+      "risk": "Incumbents respond with cheap EVs or kei-style imports if a class opens",
+      "likelihood": 4,
+      "impact": 4,
+      "evidence": "Bolt at $28,995 (S20); Kia Ray EV, Honda N-VAN e: exist abroad (S16, S17)",
+      "mitigation": "Differentiate on packaging and ownership terms; partner rather than compete",
+      "owner": "Strategy",
+      "status": "Open"
+    },
+    {
+      "id": "R14",
+      "category": "Operations",
+      "risk": "Warranty and recall costs exceed reserve for a first product",
+      "likelihood": 3,
+      "impact": 4,
+      "evidence": "Model sensitivity: warranty 5% vs 2%",
+      "mitigation": "Conservative reserve; DFMEA/PFMEA; supplier warranty back-charges",
+      "owner": "Quality",
+      "status": "Open"
+    },
+    {
+      "id": "R15",
+      "category": "Policy",
+      "risk": "EV demand weakness after federal credit expiry and CAFE reset",
+      "likelihood": 4,
+      "impact": 3,
+      "evidence": "EV share 6.5% in Q3 2026, down ~39% y/y (S11); CAFE reset (S30)",
+      "mitigation": "Evaluate a hybrid/ICE variant only if a compliant, affordable powertrain source exists",
+      "owner": "Product",
+      "status": "Open"
+    }
+  ],
+  "abandonCase": [
+    "Under existing law, the variable-cost floor for the Standard Range Van is $19,045–33,307 across every structure, case, tariff and channel tested. That is above the aspirational price before any fixed cost. Only the hypothetical metropolitan class lowers it (to $16,868 at best), and no combination there is profitable either.",
+    "Even the best combination tested (upside case, joint development, terminal value included) has a negative NPV at a 15% discount rate.",
+    "Break-even needs 21,000–71,000 units a year depending on structure, while a transparent market sizing gives about 18,700, and that already assumes a 12% share for an unknown brand.",
+    "The legal path that would cut cost (a metropolitan vehicle class) does not exist, and in the model it shrinks the market more than it saves.",
+    "The low-cost architectures that make the aspiration look plausible are Chinese. Tariffs, the connected-vehicle rule and buyer trust all work against them.",
+    "Incumbents already sell a better-known EV at $28,995, which is close to the price the Van needs in its best structure."
+  ]
+}
