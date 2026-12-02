@@ -1,0 +1,177 @@
+{
+  "asOf": "2026-12-02",
+  "target": {
+    "label": "Simple Car Van (target)",
+    "lengthMm": [
+      3810,
+      4013
+    ],
+    "widthMm": [
+      1702,
+      1778
+    ],
+    "heightMm": [
+      1753,
+      1854
+    ],
+    "seats": 4,
+    "kwh": "37 / 52 (assumed)",
+    "price": "$14,995–18,995 aspiration; model says ≥ $28,900",
+    "us": "Concept only"
+  },
+  "vehicles": [
+    {
+      "id": "zhiguang",
+      "label": "Wuling Zhiguang EV",
+      "maker": "SAIC-GM-Wuling (CN)",
+      "category": "direct",
+      "lengthMm": 3685,
+      "widthMm": 1530,
+      "heightMm": 1750,
+      "wheelbaseMm": 2600,
+      "seats": "4–5",
+      "kwh": 17.6,
+      "range": "201 km CLTC",
+      "price": "RMB 47,800–50,800 at launch (≈ $6.6–7.0k)",
+      "us": "Not sold; blocked in practice by 100% Section 301 duty, BIS connected-vehicle rule and FMVSS",
+      "sources": [
+        "S14"
+      ],
+      "takeaway": "Closest architectural reference. Narrower than the Simple Car target by 172–248 mm, so 'adaptation' approaches a new body."
+    },
+    {
+      "id": "kcar",
+      "label": "VALA Kcar",
+      "maker": "VALA with Wuling (CN)",
+      "category": "adjacent",
+      "lengthMm": 3685,
+      "widthMm": 1530,
+      "heightMm": 1980,
+      "wheelbaseMm": 2600,
+      "seats": "2–4 (camper)",
+      "kwh": 30.6,
+      "range": "305 km CLTC",
+      "price": "RMB 99,800 standard; 139,600 equipped",
+      "us": "Not sold",
+      "sources": [
+        "S15"
+      ],
+      "takeaway": "Lifestyle conversion of the Zhiguang EV doubles its price; 90 deliveries in Q3 2026 show how niche the camper use case is."
+    },
+    {
+      "id": "ray",
+      "label": "Kia Ray EV",
+      "maker": "Kia (KR)",
+      "category": "direct",
+      "lengthMm": 3595,
+      "widthMm": 1595,
+      "heightMm": 1710,
+      "wheelbaseMm": 2520,
+      "seats": "4 (1-seat van variant)",
+      "kwh": 35.2,
+      "range": "205 km combined (KR)",
+      "price": "From KRW 28.07m (≈ $20k)",
+      "us": "Not sold; Korea-market crash/regulatory basis",
+      "sources": [
+        "S16"
+      ],
+      "takeaway": "Best proof that a tall, sliding-door micro-EV with an LFP pack can be built by a mainstream OEM at about $20k in its home market."
+    },
+    {
+      "id": "nvan",
+      "label": "Honda N-VAN e:",
+      "maker": "Honda (JP)",
+      "category": "adjacent",
+      "lengthMm": 3395,
+      "widthMm": 1475,
+      "heightMm": 1960,
+      "wheelbaseMm": 2520,
+      "seats": "1–4",
+      "kwh": 29.6,
+      "range": "245 km WLTC",
+      "price": "JPY 2.70–2.92m incl. tax (≈ $17–19k)",
+      "us": "Not sold; kei class does not exist in US law",
+      "sources": [
+        "S17"
+      ],
+      "takeaway": "Kei dimensions are 300–600 mm shorter than the target. Japan's price point relies on kei tax, insurance and safety rules."
+    },
+    {
+      "id": "ruixing",
+      "label": "Changan Ruixing EV (50 kWh)",
+      "maker": "Changan Kaicene (CN)",
+      "category": "adjacent",
+      "lengthMm": null,
+      "widthMm": null,
+      "heightMm": null,
+      "wheelbaseMm": null,
+      "seats": "2–7",
+      "kwh": 50,
+      "range": "n/a",
+      "price": "From RMB 76,900",
+      "us": "Not sold",
+      "sources": [
+        "S18"
+      ],
+      "takeaway": "Commercial microvan pricing in China; a utility rather than consumer benchmark."
+    },
+    {
+      "id": "slate",
+      "label": "Slate Truck",
+      "maker": "Slate Auto (US)",
+      "category": "comparator",
+      "lengthMm": null,
+      "widthMm": null,
+      "heightMm": null,
+      "wheelbaseMm": null,
+      "seats": 2,
+      "kwh": "≈53 (reported at 2025 reveal; not re-verified)",
+      "range": "≈150 mi (reported; not re-verified)",
+      "price": "$24,950 base (June 2026)",
+      "us": "Deliveries planned Q4 2026; Warsaw, Indiana",
+      "sources": [
+        "S19",
+        "S44"
+      ],
+      "takeaway": "The most relevant US start-up comparison. It reaches its price by selling a deliberately unfinished base vehicle; it claims break-even only at ~80,000 units a year."
+    },
+    {
+      "id": "bolt",
+      "label": "2027 Chevrolet Bolt LT",
+      "maker": "General Motors (US)",
+      "category": "comparator",
+      "lengthMm": null,
+      "widthMm": null,
+      "heightMm": null,
+      "wheelbaseMm": null,
+      "seats": 5,
+      "kwh": "≈65 LFP (reported; not re-verified)",
+      "range": "≈255 mi (reported; not re-verified)",
+      "price": "$28,995 incl. destination",
+      "us": "On sale",
+      "sources": [
+        "S20"
+      ],
+      "takeaway": "Sets the realistic price ceiling: a known brand, twice the range, near the model's required price for Simple Car."
+    },
+    {
+      "id": "venue",
+      "label": "2026 Hyundai Venue",
+      "maker": "Hyundai (KR)",
+      "category": "comparator",
+      "lengthMm": null,
+      "widthMm": null,
+      "heightMm": null,
+      "wheelbaseMm": null,
+      "seats": 5,
+      "kwh": "gasoline",
+      "range": "n/a",
+      "price": "≈ $22,150–22,650 incl. destination",
+      "us": "On sale; among the cheapest new vehicles after the Versa's exit",
+      "sources": [
+        "S21"
+      ],
+      "takeaway": "The cheapest new vehicles in the US now start above $22,000; no sub-$20,000 new car remains."
+    }
+  ]
+}

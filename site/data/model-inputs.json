@@ -1,0 +1,968 @@
+{
+  "meta": {
+    "title": "Simple Car venture model inputs",
+    "version": "1.0.0",
+    "asOf": "2026-12-02",
+    "currency": "USD, nominal, no inflation indexing",
+    "startYear": 2027,
+    "quarters": 40,
+    "note": "Single source of truth for the web engine (site/js/model.js) and the Excel workbook (tools/build_workbook.py). Every value is classified. Nothing here is a supplier quotation, signed agreement or measured cost."
+  },
+  "classes": {
+    "verified": "Verified fact from a primary/authoritative source",
+    "corporate": "Documented corporate statement",
+    "source-estimate": "Estimate derived from a dated third-party source",
+    "engineering": "Engineering or financial assumption made in this study",
+    "creative": "Creative / product decision",
+    "hypothetical": "Hypothetical scenario value requiring validation",
+    "unresolved": "Open question; placeholder only"
+  },
+  "scalars": [
+    {
+      "id": "us_lv_sales",
+      "group": "Market",
+      "label": "US new light-vehicle sales (2025)",
+      "value": 16200000,
+      "unit": "units/yr",
+      "class": "source-estimate",
+      "confidence": "high",
+      "sources": [
+        "S38"
+      ]
+    },
+    {
+      "id": "under30k_share",
+      "group": "Market",
+      "label": "Share of new sales under $30,000 (2025)",
+      "value": 0.15,
+      "unit": "share",
+      "class": "source-estimate",
+      "confidence": "medium",
+      "sources": [
+        "S22"
+      ]
+    },
+    {
+      "id": "metro_share",
+      "group": "Market",
+      "label": "Share of that demand in metropolitan areas",
+      "value": 0.8,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": [],
+      "note": "Verify against Census MSA population and new-vehicle registration data."
+    },
+    {
+      "id": "body_acceptance",
+      "group": "Market",
+      "label": "Buyers who would accept a tall microvan body",
+      "value": 0.2,
+      "unit": "share",
+      "class": "hypothetical",
+      "confidence": "low",
+      "sources": [],
+      "note": "Primary validation target of the customer study."
+    },
+    {
+      "id": "bev_acceptance",
+      "group": "Market",
+      "label": "Of those, buyers able and willing to own a BEV",
+      "value": 0.35,
+      "unit": "share",
+      "class": "hypothetical",
+      "confidence": "low",
+      "sources": [
+        "S11",
+        "S40"
+      ],
+      "note": "EV share was ~6.5% of all sales in Q3 2026; the higher figure assumes home/workplace charging and short duty cycles."
+    },
+    {
+      "id": "fleet_tam",
+      "group": "Market",
+      "label": "Historic US compact cargo-van demand",
+      "value": 50000,
+      "unit": "units/yr",
+      "class": "source-estimate",
+      "confidence": "low",
+      "sources": [
+        "S39"
+      ],
+      "note": "Transit Connect alone sold 34,596 in 2020; segment has had no US product since 2023."
+    },
+    {
+      "id": "fleet_bev_fit",
+      "group": "Market",
+      "label": "Fleet demand suited to a short-range urban BEV",
+      "value": 0.4,
+      "unit": "share",
+      "class": "hypothetical",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "entrant_share",
+      "group": "Market",
+      "label": "Attainable share of SAM for an unknown entrant at maturity",
+      "value": 0.12,
+      "unit": "share",
+      "class": "hypothetical",
+      "confidence": "low",
+      "sources": [
+        "S12",
+        "S19"
+      ],
+      "note": "Aggressive for a new brand; Slate's 180k reservations indicate interest in cheap EVs but are not orders."
+    },
+    {
+      "id": "ramp_y1",
+      "group": "Volume",
+      "label": "Production year 1 output vs steady state",
+      "value": 0.4,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "ramp_y2",
+      "group": "Volume",
+      "label": "Production year 2 output vs steady state",
+      "value": 0.75,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "msrp_std",
+      "group": "Price",
+      "label": "Modeled MSRP, Standard Range (incl. destination)",
+      "value": 27995,
+      "unit": "$",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": [
+        "S20",
+        "S21"
+      ],
+      "note": "Input, not a target. Required prices are calculated separately."
+    },
+    {
+      "id": "lr_premium",
+      "group": "Price",
+      "label": "Long Range price premium",
+      "value": 4000,
+      "unit": "$",
+      "class": "creative",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "lr_mix",
+      "group": "Price",
+      "label": "Long Range share of production",
+      "value": 0.4,
+      "unit": "share",
+      "class": "hypothetical",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "fleet_discount",
+      "group": "Price",
+      "label": "Fleet price discount vs MSRP",
+      "value": 0.08,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "aspirational_low",
+      "group": "Price",
+      "label": "Aspirational entry price (low)",
+      "value": 14995,
+      "unit": "$",
+      "class": "creative",
+      "confidence": "high",
+      "sources": []
+    },
+    {
+      "id": "aspirational_high",
+      "group": "Price",
+      "label": "Aspirational entry price (high)",
+      "value": 18995,
+      "unit": "$",
+      "class": "creative",
+      "confidence": "high",
+      "sources": []
+    },
+    {
+      "id": "usable_fraction",
+      "group": "Vehicle",
+      "label": "Usable share of gross pack energy",
+      "value": 0.93,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "consumption_wh_mi",
+      "group": "Vehicle",
+      "label": "Label-equivalent consumption",
+      "value": 255,
+      "unit": "Wh/mi",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": [],
+      "note": "Tall body (est. CdA ~0.85 m\u00b2) penalises highway use; validate by simulation then test."
+    },
+    {
+      "id": "battery_cost_kwh",
+      "group": "Unit cost",
+      "label": "LFP pack cost, landed, non-China cells",
+      "value": 105,
+      "unit": "$/kWh",
+      "class": "source-estimate",
+      "confidence": "medium",
+      "sources": [
+        "S09"
+      ],
+      "note": "BNEF 2025: LFP $81/kWh global, China $84/kWh all chemistries, North America ~44% above China."
+    },
+    {
+      "id": "logistics_inbound",
+      "group": "Unit cost",
+      "label": "Inbound logistics per vehicle",
+      "value": 450,
+      "unit": "$/unit",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "scrap_rate",
+      "group": "Unit cost",
+      "label": "Scrap and rework (share of material)",
+      "value": 0.015,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "warranty_rate",
+      "group": "Unit cost",
+      "label": "Warranty reserve (share of vehicle revenue)",
+      "value": 0.03,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": [],
+      "note": "New entrants typically run above incumbent warranty rates of ~2\u20133%."
+    },
+    {
+      "id": "recall_rate",
+      "group": "Unit cost",
+      "label": "Recall contingency (share of vehicle revenue)",
+      "value": 0.005,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "claims_quarters",
+      "group": "Unit cost",
+      "label": "Quarters over which reserve is paid out",
+      "value": 12,
+      "unit": "quarters",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "direct_cost_unit",
+      "group": "Channel",
+      "label": "Direct sales and delivery cost per retail unit",
+      "value": 1100,
+      "unit": "$/unit",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "outbound_unit",
+      "group": "Channel",
+      "label": "Outbound freight and pre-delivery per unit",
+      "value": 850,
+      "unit": "$/unit",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "dealer_margin",
+      "group": "Channel",
+      "label": "Dealer partner margin (share of MSRP)",
+      "value": 0.06,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "dealer_support_unit",
+      "group": "Channel",
+      "label": "Manufacturer dealer support per retail unit",
+      "value": 250,
+      "unit": "$/unit",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "ga_pre_q",
+      "group": "Fixed cost",
+      "label": "G&A per quarter before SOP",
+      "value": 6000000,
+      "unit": "$/qtr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "ga_post_q",
+      "group": "Fixed cost",
+      "label": "G&A per quarter after SOP",
+      "value": 11000000,
+      "unit": "$/qtr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "sustaining_eng_y",
+      "group": "Fixed cost",
+      "label": "Sustaining engineering after SOP",
+      "value": 30000000,
+      "unit": "$/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "marketing_launch",
+      "group": "Fixed cost",
+      "label": "Launch marketing (4 quarters before SOP)",
+      "value": 40000000,
+      "unit": "$",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "marketing_fixed_y",
+      "group": "Fixed cost",
+      "label": "Ongoing brand marketing",
+      "value": 12000000,
+      "unit": "$/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "marketing_unit",
+      "group": "Fixed cost",
+      "label": "Variable marketing per unit",
+      "value": 350,
+      "unit": "$/unit",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "software_y",
+      "group": "Fixed cost",
+      "label": "Software, security and OTA operations",
+      "value": 6000000,
+      "unit": "$/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": [
+        "S07"
+      ]
+    },
+    {
+      "id": "insurance_y",
+      "group": "Fixed cost",
+      "label": "Product liability insurance (fixed)",
+      "value": 4000000,
+      "unit": "$/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "insurance_unit",
+      "group": "Fixed cost",
+      "label": "Product liability insurance per unit",
+      "value": 150,
+      "unit": "$/unit",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "service_network_y",
+      "group": "Fixed cost",
+      "label": "Service network, parts depots, support",
+      "value": 18000000,
+      "unit": "$/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "delay_cost_q",
+      "group": "Fixed cost",
+      "label": "Cost per quarter of regulatory delay",
+      "value": 9000000,
+      "unit": "$/qtr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "parts_rev_vip_y",
+      "group": "Fixed cost",
+      "label": "Parts revenue per vehicle in operation",
+      "value": 140,
+      "unit": "$/vehicle/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "parts_margin",
+      "group": "Fixed cost",
+      "label": "Parts gross margin",
+      "value": 0.3,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "tooling_life_q",
+      "group": "Capital",
+      "label": "Tooling depreciation life",
+      "value": 20,
+      "unit": "quarters",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "facility_life_q",
+      "group": "Capital",
+      "label": "Facility and equipment depreciation life",
+      "value": 40,
+      "unit": "quarters",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "tooling_lead_q",
+      "group": "Capital",
+      "label": "Tooling spend window before SOP",
+      "value": 6,
+      "unit": "quarters",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "facility_lead_q",
+      "group": "Capital",
+      "label": "Facility spend window before SOP",
+      "value": 8,
+      "unit": "quarters",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "inventory_days",
+      "group": "Working capital",
+      "label": "Inventory (days of COGS)",
+      "value": 45,
+      "unit": "days",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "ap_days",
+      "group": "Working capital",
+      "label": "Payables (days of material purchases)",
+      "value": 45,
+      "unit": "days",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "fleet_ar_days",
+      "group": "Working capital",
+      "label": "Fleet receivables (days)",
+      "value": 30,
+      "unit": "days",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "tax_rate",
+      "group": "Finance",
+      "label": "Blended income tax rate",
+      "value": 0.25,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "nol_limit",
+      "group": "Finance",
+      "label": "NOL usage limit (share of taxable income)",
+      "value": 0.8,
+      "unit": "share",
+      "class": "verified",
+      "confidence": "high",
+      "sources": [],
+      "note": "Federal post-2017 NOL rule; state treatment varies."
+    },
+    {
+      "id": "min_cash",
+      "group": "Finance",
+      "label": "Minimum cash balance",
+      "value": 75000000,
+      "unit": "$",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "id": "discount_rate",
+      "group": "Finance",
+      "label": "Discount rate (venture-risk adjusted)",
+      "value": 0.15,
+      "unit": "share/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "terminal_growth",
+      "group": "Finance",
+      "label": "Terminal growth (only if terminal value enabled)",
+      "value": 0.0,
+      "unit": "share/yr",
+      "class": "engineering",
+      "confidence": "low",
+      "sources": []
+    },
+    {
+      "id": "target_ebit_margin",
+      "group": "Finance",
+      "label": "Target steady-state EBIT margin for 'target price'",
+      "value": 0.06,
+      "unit": "share",
+      "class": "engineering",
+      "confidence": "medium",
+      "sources": []
+    }
+  ],
+  "rounds": [
+    {
+      "id": "R1",
+      "label": "Seed / Series A",
+      "fromYear": 2027,
+      "toYear": 2027,
+      "preMoney": 30000000
+    },
+    {
+      "id": "R2",
+      "label": "Series B",
+      "fromYear": 2028,
+      "toYear": 2029,
+      "preMoney": 250000000
+    },
+    {
+      "id": "R3",
+      "label": "Series C",
+      "fromYear": 2030,
+      "toYear": 2031,
+      "preMoney": 900000000
+    },
+    {
+      "id": "R4",
+      "label": "Growth / later",
+      "fromYear": 2032,
+      "toYear": 2036,
+      "preMoney": 1500000000
+    }
+  ],
+  "bom": [
+    {
+      "id": "biw",
+      "category": "Body-in-white (stamped steel, HSS/UHSS, joining)",
+      "cost": 1450,
+      "supplier": "Stamping / body suppliers or in-house press shop",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "closures",
+      "category": "Closures incl. two sliding doors, tailgate, mechanisms",
+      "cost": 650,
+      "supplier": "Closure systems and latch suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "paint",
+      "category": "Paint and corrosion materials",
+      "cost": 250,
+      "supplier": "Coatings suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "glazing",
+      "category": "Glazing",
+      "cost": 320,
+      "supplier": "Automotive glass",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "exterior",
+      "category": "Exterior trim and LED lighting",
+      "cost": 600,
+      "supplier": "Lighting and trim suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "interior",
+      "category": "Seats (4, folding), trim, IP, headliner, flooring",
+      "cost": 1500,
+      "supplier": "Seating and interior system suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "restraints",
+      "category": "Restraints: airbags, belts, crash sensing",
+      "cost": 480,
+      "supplier": "Occupant safety suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "chassis",
+      "category": "Suspension, EPS steering, brakes, wheels, tires",
+      "cost": 1450,
+      "supplier": "Chassis, brake and tire suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "edrive",
+      "category": "E-drive: ~70 kW motor, inverter, reducer",
+      "cost": 1250,
+      "supplier": "E-axle suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "charging",
+      "category": "On-board charger, NACS inlet, DC-DC converter",
+      "cost": 650,
+      "supplier": "Power electronics suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "thermal",
+      "category": "Heat pump HVAC and battery thermal management",
+      "cost": 750,
+      "supplier": "Thermal systems suppliers",
+      "basis": "engineering",
+      "connected": false
+    },
+    {
+      "id": "lv_electrical",
+      "category": "Harness, 12 V battery, body and gateway controllers",
+      "cost": 800,
+      "supplier": "Wiring and electronics suppliers",
+      "basis": "engineering",
+      "connected": true
+    },
+    {
+      "id": "hmi",
+      "category": "Cluster, 8-in display with phone projection, controls",
+      "cost": 400,
+      "supplier": "Display and HMI suppliers",
+      "basis": "engineering",
+      "connected": true
+    },
+    {
+      "id": "adas",
+      "category": "AEB/ADAS camera, radar and ECU (FMVSS 127)",
+      "cost": 450,
+      "supplier": "ADAS suppliers",
+      "basis": "engineering",
+      "connected": true
+    },
+    {
+      "id": "telematics",
+      "category": "Telematics unit for safety recalls and OTA",
+      "cost": 120,
+      "supplier": "Telematics suppliers (non-China/Russia; BIS rule)",
+      "basis": "engineering",
+      "connected": true
+    },
+    {
+      "id": "misc",
+      "category": "Fasteners, NVH, fluids, labels, misc.",
+      "cost": 400,
+      "supplier": "Various",
+      "basis": "engineering",
+      "connected": false
+    }
+  ],
+  "structures": [
+    {
+      "id": "A",
+      "name": "Contract manufacturing",
+      "short": "Independent brand; vehicle engineered with an engineering-services firm and built by a contract assembler outside the US.",
+      "dev": 420000000.0,
+      "proto": 40000000.0,
+      "cert": 55000000.0,
+      "tooling": 170000000.0,
+      "facility": 0,
+      "monthsToSop": 48,
+      "conversion": 3100,
+      "fixedMfgY": 12000000.0,
+      "bomFactor": 1.0,
+      "importShare": 0.45,
+      "dutyRate": 0.2,
+      "vehicleDuty": 0.15,
+      "royalty": 0,
+      "capacity": 30000,
+      "ip": "Simple Car owns design IP and tooling",
+      "engineering": "Simple Car, via engineering-services contractor",
+      "partner": "Contract assembler (none engaged)",
+      "notes": "Finished-vehicle import duty applies (15% cap modelled for EU/Japan/Korea-built vehicles). Few contract assemblers have open capacity at this price point."
+    },
+    {
+      "id": "B",
+      "name": "Licensed architecture",
+      "short": "License an existing microvan architecture and adapt it for North America; assemble in a North American brownfield plant.",
+      "dev": 300000000.0,
+      "proto": 30000000.0,
+      "cert": 55000000.0,
+      "tooling": 140000000.0,
+      "facility": 380000000.0,
+      "monthsToSop": 42,
+      "conversion": 2300,
+      "fixedMfgY": 55000000.0,
+      "bomFactor": 0.92,
+      "importShare": 0.55,
+      "dutyRate": 0.45,
+      "vehicleDuty": 0,
+      "royalty": 450,
+      "capacity": 60000,
+      "ip": "Licensor retains platform IP; Simple Car owns NA adaptations and tooling",
+      "engineering": "Shared; FMVSS re-engineering by Simple Car",
+      "partner": "Licensor (hypothetical; none engaged)",
+      "notes": "Candidate Chinese architectures are narrower than the target (e.g. 1,530 mm vs 1,702\u20131,778 mm) so adaptation approaches a new body. Chinese-origin parts face Section 232 + 301 duties. Connectivity and ADS software must be non-Chinese (BIS rule)."
+    },
+    {
+      "id": "C",
+      "name": "Joint development",
+      "short": "Co-develop with an established automaker that contributes components, purchasing and a plant slot.",
+      "dev": 220000000.0,
+      "proto": 25000000.0,
+      "cert": 40000000.0,
+      "tooling": 90000000.0,
+      "facility": 0,
+      "monthsToSop": 48,
+      "conversion": 2600,
+      "fixedMfgY": 15000000.0,
+      "bomFactor": 0.9,
+      "importShare": 0.3,
+      "dutyRate": 0.2,
+      "vehicleDuty": 0,
+      "royalty": 300,
+      "capacity": 40000,
+      "ip": "Shared; partner usually owns platform",
+      "engineering": "Partner leads; Simple Car leads design and brand",
+      "partner": "Established OEM (hypothetical; none engaged)",
+      "notes": "Lowest capital but entirely dependent on a partner whose interests may diverge; brand distinctiveness and margin are negotiated away."
+    },
+    {
+      "id": "D",
+      "name": "North American assembly",
+      "short": "Own brownfield assembly in North America with compliant component sourcing; engineering bought in and owned.",
+      "dev": 380000000.0,
+      "proto": 40000000.0,
+      "cert": 55000000.0,
+      "tooling": 170000000.0,
+      "facility": 400000000.0,
+      "monthsToSop": 48,
+      "conversion": 2300,
+      "fixedMfgY": 60000000.0,
+      "bomFactor": 1.0,
+      "importShare": 0.35,
+      "dutyRate": 0.2,
+      "vehicleDuty": 0,
+      "royalty": 0,
+      "capacity": 60000,
+      "ip": "Simple Car owns design, tooling and process",
+      "engineering": "Simple Car with engineering-services support",
+      "partner": "None required",
+      "notes": "Comparable in shape to Slate Auto's Warsaw, Indiana plan (~$400m site investment, 150k capacity, ~80k/yr break-even claimed)."
+    },
+    {
+      "id": "E",
+      "name": "Fully independent",
+      "short": "Greenfield engineering organisation and plant.",
+      "dev": 650000000.0,
+      "proto": 60000000.0,
+      "cert": 70000000.0,
+      "tooling": 230000000.0,
+      "facility": 950000000.0,
+      "monthsToSop": 60,
+      "conversion": 2200,
+      "fixedMfgY": 80000000.0,
+      "bomFactor": 1.02,
+      "importShare": 0.3,
+      "dutyRate": 0.2,
+      "vehicleDuty": 0,
+      "royalty": 0,
+      "capacity": 100000,
+      "ip": "Simple Car owns everything",
+      "engineering": "Simple Car in-house",
+      "partner": "None",
+      "notes": "Highest capital and longest path; precedent includes several failed EV start-ups."
+    }
+  ],
+  "cases": [
+    {
+      "id": "downside",
+      "label": "Downside",
+      "volume": 0.6,
+      "price": 0.97,
+      "battery": 1.2,
+      "bom": 1.08,
+      "warranty": 0.045,
+      "devOverrun": 0.4,
+      "delayQ": 4,
+      "tariff": "high"
+    },
+    {
+      "id": "base",
+      "label": "Base",
+      "volume": 1.0,
+      "price": 1.0,
+      "battery": 1.0,
+      "bom": 1.0,
+      "warranty": 0.03,
+      "devOverrun": 0.0,
+      "delayQ": 0,
+      "tariff": "base"
+    },
+    {
+      "id": "upside",
+      "label": "Upside",
+      "volume": 1.3,
+      "price": 1.0,
+      "battery": 0.85,
+      "bom": 0.96,
+      "warranty": 0.025,
+      "devOverrun": 0.0,
+      "delayQ": 0,
+      "tariff": "low"
+    }
+  ],
+  "tariffScenarios": [
+    {
+      "id": "low",
+      "label": "Lower tariffs (negotiated relief)",
+      "dutyMult": 0.6,
+      "batteryMult": 0.95
+    },
+    {
+      "id": "base",
+      "label": "Current (Dec 2026)",
+      "dutyMult": 1.0,
+      "batteryMult": 1.0
+    },
+    {
+      "id": "high",
+      "label": "Escalation",
+      "dutyMult": 1.6,
+      "batteryMult": 1.15
+    }
+  ],
+  "regScenarios": [
+    {
+      "id": "A",
+      "label": "Scenario A \u2013 existing US law (full FMVSS passenger vehicle)",
+      "bomDelta": 0,
+      "kwhStd": 37,
+      "kwhLr": 52,
+      "certFactor": 1.0,
+      "samFactor": 1.0,
+      "delayQ": 0,
+      "summary": "Certify as a passenger car / MPV to all applicable FMVSS. Highway capable. No new law required."
+    },
+    {
+      "id": "B",
+      "label": "Scenario B \u2013 hypothetical metropolitan vehicle class",
+      "bomDelta": -1600,
+      "kwhStd": 30,
+      "kwhLr": 44,
+      "certFactor": 0.7,
+      "samFactor": 0.55,
+      "delayQ": 8,
+      "summary": "HYPOTHETICAL: a federal class (does not exist) with a 55 mph cap, limited-access-highway exclusion and tailored crash requirements. Requires new federal rulemaking and state adoption."
+    }
+  ],
+  "channels": [
+    {
+      "id": "direct",
+      "label": "Direct (online + studios), where state law allows"
+    },
+    {
+      "id": "dealer",
+      "label": "Dealer / independent service partners"
+    }
+  ],
+  "defaults": {
+    "structure": "D",
+    "case": "base",
+    "reg": "A",
+    "tariff": "case",
+    "channel": "direct",
+    "terminalValue": false
+  }
+}

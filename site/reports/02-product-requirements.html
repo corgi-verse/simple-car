@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product requirements: Simple Car Van (preliminary) — Simple Car</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css">
+<style>.doc{max-width:880px;padding:40px 0 80px} .doc h1{font-size:var(--step-3)} .doc h2{font-size:var(--step-2);margin-top:2em} .doc h3{margin-top:1.6em}
+.doc table{margin:12px 0 24px} .doc .table-wrap{margin-bottom:8px} .doc code{font-family:var(--mono);font-size:.85em} .doc blockquote{border-left:4px solid var(--ink);margin:16px 0;padding:4px 0 4px 18px}
+.doc li{margin:4px 0} .doc p, .doc li{max-width:76ch}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="notice" role="note"><div class="wrap">Independent speculative study. Not a company, product, offer or investment solicitation. Generated from the project data on build.</div></div>
+<header class="site-header"><div class="wrap"><a class="brand" href="../index.html" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="140" height="22"></a>
+<nav class="site-nav" id="site-nav" aria-label="Primary" style="display:flex"><a href="../index.html">Presentation</a><a href="../workshop.html">Workshop</a><a href="../workshop.html#reports">All reports</a></nav></div></header>
+<main id="main" class="wrap doc"><h1 id="product-requirements-simple-car-van-preliminary">Product requirements: Simple Car Van (preliminary)</h1>
+<p><em>Preliminary PRD, version 0.1, 2026-12-02. All values are targets or engineering estimates. Nothing here is a validated specification, and no rendering is evidence of crashworthiness, homologation or production readiness.</em></p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>A compact, four-seat, battery-electric microvan for US metropolitan households, small businesses and urban fleets. It should be complete at purchase, durable and repairable, and almost free of exterior branding.</p>
+<h2 id="2-dimensional-targets">2. Dimensional targets</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall length</td>
+<td>150–158 in (3,810–4,013 mm)</td>
+<td>225–428 mm longer than Wuling Zhiguang EV / VALA Kcar (3,685 mm)</td>
+</tr>
+<tr>
+<td>Overall width (excl. mirrors)</td>
+<td>67–70 in (1,702–1,778 mm)</td>
+<td>172–248 mm wider than Zhiguang EV; 107–183 mm wider than Kia Ray EV</td>
+</tr>
+<tr>
+<td>Overall height</td>
+<td>69–73 in (1,753–1,854 mm)</td>
+<td>Garage and car-wash compatible below 1,900 mm</td>
+</tr>
+<tr>
+<td>Wheelbase</td>
+<td>≈ 2,550–2,650 mm (study)</td>
+<td>Long wheelbase for second-row legroom and sliding-door aperture</td>
+</tr>
+<tr>
+<td>Seating</td>
+<td>4 adults, two rows</td>
+<td>Five seats rejected: width and side-impact package</td>
+</tr>
+<tr>
+<td>Doors</td>
+<td>2 hinged front, 2 sliding rear, top-hinged tailgate</td>
+<td>Sliding doors must meet FMVSS 206 latch requirements</td>
+</tr>
+<tr>
+<td>Cargo</td>
+<td>≈ 25 / 45 / 60 cu ft (4-seat / 2-seat / flat load)</td>
+<td>Targets to be measured to SAE J1100</td>
+</tr>
+<tr>
+<td>Step-in height</td>
+<td>≤ 400 mm</td>
+<td>Accessibility target</td>
+</tr>
+</tbody>
+</table></div>
+<p>The supplied boards are concept intent. A package study (H-points, ingress, vision, crash zones) must come before any design freeze.</p>
+<h2 id="3-powertrain-alternatives">3. Powertrain alternatives</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BEV (baseline)</strong></td>
+<td>Single front motor ≈ 70 kW; LFP cell-to-pack 37 kWh (SR) or 52 kWh (LR)</td>
+<td>Simplest drivetrain, lowest service burden; cost dominated by battery and the content needed for compliance</td>
+</tr>
+<tr>
+<td>Hybrid (HEV)</td>
+<td>1.2–1.5 L engine plus small e-motor</td>
+<td>Requires a compliant engine supply and EPA certification; no clear cost advantage at low volume; reconsider only if EV demand stays weak (EV share was ≈ 6.5% in Q3 2026)</td>
+</tr>
+<tr>
+<td>Gasoline (ICE)</td>
+<td>1.2–1.5 L engine, CVT</td>
+<td>Cheapest powertrain hardware, but needs emissions certification and evaporative systems; conflicts with a metro and charging-at-home proposition</td>
+</tr>
+<tr>
+<td>Range-extender</td>
+<td>Small generator plus 20 kWh pack</td>
+<td>Two powertrains' cost and complexity; not justified</td>
+</tr>
+</tbody>
+</table></div>
+<p>The investigation recommends BEV as the only engineering hypothesis worth carrying to Gate 1. A combustion variant should be studied only if Gate 0 shows that buyers without home charging are the core market.</p>
+<h2 id="4-mass-budget-estimate">4. Mass budget (estimate)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>kg (Standard Range)</th>
+<th>kg (Long Range)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body-in-white incl. closures structure</td>
+<td>300</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Closures (doors, sliding mechanisms, tailgate) trim and glass</td>
+<td>70</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Seats, interior trim, IP, HVAC module</td>
+<td>125</td>
+<td>125</td>
+</tr>
+<tr>
+<td>Suspension, steering, brakes, wheels and tires</td>
+<td>210</td>
+<td>210</td>
+</tr>
+<tr>
+<td>E-drive (motor, inverter, reducer)</td>
+<td>75</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Battery pack, 37 kWh LFP cell-to-pack (≈ 150 Wh/kg)</td>
+<td>247</td>
+<td>347</td>
+</tr>
+<tr>
+<td>Thermal system (heat pump, battery loop)</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr>
+<td>LV electrical, harness, HMI, ADAS</td>
+<td>45</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Exterior trim, lighting, bumpers</td>
+<td>40</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Restraints, fluids, NVH and miscellaneous</td>
+<td>45</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>Curb mass (estimate)</strong></td>
+<td><strong>1,187</strong></td>
+<td><strong>1,287</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>For comparison, the Zhiguang EV weighs 892 kg (17.6 kWh, 1,530 mm wide). The larger, fully FMVSS-structured target will be far heavier. Minimum GVWR (curb + 4 × 150 lb + 150 lb cargo) is about 3,367 lb (SR) and 3,587 lb (LR). Both are above the 3,000 lb low-speed-vehicle ceiling.</p>
+<h2 id="5-energy-range-and-charging">5. Energy, range and charging</h2>
+<ul>
+<li><strong>Consumption assumption:</strong> 255 Wh/mi label-equivalent. A tall body (estimated CdA ≈ 0.85 m²) penalises highway use. Validate by simulation, then dynamometer and coast-down tests.</li>
+<li><strong>Usable energy:</strong> 93% of gross.</li>
+<li><strong>Estimated range:</strong> about 135 mi (37 kWh) and about 190 mi (52 kWh). These are engineering estimates, not EPA values, and they must not be advertised.</li>
+<li><strong>Charging:</strong> 11 kW AC on-board charger; DC peak about 60 kW (SR) and 80 kW (LR); NACS (SAE J3400) inlet; 10–80% target about 30 minutes, subject to the cell supplier's charge map.</li>
+<li><strong>Vehicle-to-load:</strong> 1.5 kW outlet (cf. Honda N-VAN e:) as a candidate feature.</li>
+</ul>
+<h2 id="6-thermal-management">6. Thermal management</h2>
+<p>Heat pump with a refrigerant–coolant loop; cold-weather preconditioning while plugged in; LFP cold-charging limits handled by pack heating; cabin heat via the heat pump with a PTC backup for climates below −10 °C. Validate in hot-climate (Phoenix) and cold-climate (Minneapolis) programs before DVT.</p>
+<h2 id="7-safety-and-compliance-content-scenario-a">7. Safety and compliance content (Scenario A)</h2>
+<p>Full FMVSS compliance as a passenger car or MPV (classification for counsel): six airbags; ESC; ABS; TPMS; rear camera; AEB with pedestrian detection (FMVSS 127, by 1 September 2029); EV pedestrian sound (FMVSS 141); FMVSS 305a electrical safety; UN 38.3 battery qualification. Target IIHS "Good" in small overlap and updated side tests. This is a commercial necessity, not a regulatory one.</p>
+<h2 id="8-connectivity-and-software">8. Connectivity and software</h2>
+<p>Minimal by design, but still connected: Bluetooth phone projection and a telematics unit for safety recalls and over-the-air updates. Under the BIS rule, all VCS and ADS software and hardware must be free of China- or Russia-linked design, development, manufacture or supply. Declarations of conformity are required. There are no paid feature subscriptions. Cybersecurity follows ISO/SAE 21434 practice.</p>
+<h2 id="9-accessibility">9. Accessibility</h2>
+<ul>
+<li>Physical controls for climate, audio volume, hazards and defrost. Touchscreen not required for driving tasks.</li>
+<li>Wide sliding-door aperture (≥ 650 mm target) and grab handles at both rows.</li>
+<li>Seat height suitable for older drivers (H-point about 600–650 mm from ground, target).</li>
+<li>High-contrast, large-type cluster; captioned voice prompts; audible and haptic alerts.</li>
+<li>Investigate a factory-prepared wheelchair-accessible variant only as a later derivative, subject to demand.</li>
+</ul>
+<h2 id="10-serviceability-and-durability">10. Serviceability and durability</h2>
+<ul>
+<li>Bolt-on bumper corners and lamps; modular trim clips; washable seat covers.</li>
+<li>Battery pack serviceable at module level where cell-to-pack allows; published repair procedures.</li>
+<li>10-year parts availability target and a published parts price list.</li>
+<li>Standard 12 V battery position and tools; no proprietary fasteners where avoidable.</li>
+</ul>
+<h2 id="11-manufacturing-feasibility">11. Manufacturing feasibility</h2>
+<ul>
+<li>Steel unibody (stamped high-strength and ultra-high-strength steel) is preferred to castings at fewer than 60,000 units a year.</li>
+<li>Low-variant build: 5 colors × 4 interiors × 2 batteries = 40 combinations, with no option packages.</li>
+<li>Paint and body shops dominate plant capital. Structure D assumes a brownfield site of about $400M, similar in scale to Slate Auto's reported Indiana investment.</li>
+<li>First-time-quality target ≥ 90% at PVT; PPAP for 100% of parts before SOP.</li>
+</ul>
+<h2 id="12-open-questions">12. Open questions</h2>
+<ol>
+<li>Can a 1,700–1,780 mm wide, about 1,800 mm tall body pass the FMVSS 214 pole test and 216a roof crush at the mass budget?</li>
+<li>What is the real highway consumption, and is about 135 miles acceptable to buyers?</li>
+<li>Is an LFP supply chain without China-linked cells available at about $105/kWh landed?</li>
+<li>Passenger car or MPV classification, and the CAFE light-truck criteria for flat-floor vehicles after MY2030?</li>
+</ol></main></body></html>

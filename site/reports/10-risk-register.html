@@ -1,0 +1,826 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk register and assumption ledger — Simple Car</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css">
+<style>.doc{max-width:880px;padding:40px 0 80px} .doc h1{font-size:var(--step-3)} .doc h2{font-size:var(--step-2);margin-top:2em} .doc h3{margin-top:1.6em}
+.doc table{margin:12px 0 24px} .doc .table-wrap{margin-bottom:8px} .doc code{font-family:var(--mono);font-size:.85em} .doc blockquote{border-left:4px solid var(--ink);margin:16px 0;padding:4px 0 4px 18px}
+.doc li{margin:4px 0} .doc p, .doc li{max-width:76ch}</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="notice" role="note"><div class="wrap">Independent speculative study. Not a company, product, offer or investment solicitation. Generated from the project data on build.</div></div>
+<header class="site-header"><div class="wrap"><a class="brand" href="../index.html" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="140" height="22"></a>
+<nav class="site-nav" id="site-nav" aria-label="Primary" style="display:flex"><a href="../index.html">Presentation</a><a href="../workshop.html">Workshop</a><a href="../workshop.html#reports">All reports</a></nav></div></header>
+<main id="main" class="wrap doc"><h1 id="risk-register-and-assumption-ledger">Risk register and assumption ledger</h1>
+<p><em>As of 2026-12-02. Likelihood (L) and impact (I) are scored 1–5; score = L × I. Sorted by score.</em></p>
+<h2 id="risk-register">Risk register</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Risk</th>
+<th>L</th>
+<th>I</th>
+<th>Score</th>
+<th>Evidence</th>
+<th>Mitigation</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>Economics</td>
+<td>Required price exceeds what buyers will pay for a small, short-range van from an unknown brand</td>
+<td>5</td>
+<td>5</td>
+<td>25</td>
+<td>Model: required MSRP $28.9k–$40.3k across structures vs a $14,995–18,995 aspiration; Bolt LT is $28,995 (S20)</td>
+<td>Partner-led structure (C); fleet-anchored volume; stop at Gate 1 if validated willingness-to-pay is &lt; required MSRP</td>
+<td>Open – likely fatal</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>Economics</td>
+<td>Volume never reaches break-even (40k/yr in base structure D; Slate cites ~80k)</td>
+<td>5</td>
+<td>5</td>
+<td>25</td>
+<td>Model break-even volume vs SOM of ~18.7k (S19)</td>
+<td>Shared-plant structure, fleet contracts before tooling commitment</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Capital</td>
+<td>$0.6–2.7 billion of equity required before profitability, if ever</td>
+<td>5</td>
+<td>5</td>
+<td>25</td>
+<td>Model total equity by structure</td>
+<td>Stage-gated capital; do not fund tooling until Gate 3 criteria met</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Regulatory</td>
+<td>No federal vehicle class between LSV (≤25 mph, &lt;3,000 lb GVWR) and full FMVSS passenger vehicle</td>
+<td>5</td>
+<td>4</td>
+<td>20</td>
+<td>49 CFR 571.3/571.500 (S28); no kei/small-vehicle rulemaking found (S29)</td>
+<td>Plan on Scenario A; treat Scenario B as advocacy, not a plan</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>Regulatory</td>
+<td>BIS connected-vehicle rule excludes Chinese-linked software/hardware and Chinese-linked manufacturers</td>
+<td>5</td>
+<td>4</td>
+<td>20</td>
+<td>Software prohibitions from MY2027, hardware from MY2030 (S07, S08)</td>
+<td>Non-Chinese VCS/ADS stack from day one; legal review of any licensed architecture</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Market</td>
+<td>Buyers distrust an unfamiliar car company (service, resale, survival)</td>
+<td>4</td>
+<td>5</td>
+<td>20</td>
+<td>Start-up failures; Cox: willingness rises to 76% only with a US-automaker partner (S12)</td>
+<td>Partner-backed warranty and service network; transparent parts pricing; escrowed warranty reserve</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Trade</td>
+<td>Tariff regime shifts (232, 301, successor authorities) change landed cost of parts and batteries</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>IEEPA tariffs struck down Feb 2026 (S01); new Section 301 duties from July 2026 under challenge (S02)</td>
+<td>USMCA-qualifying sourcing; scenario-tested BOM; avoid single-country battery dependency</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Competition</td>
+<td>Incumbents respond with cheap EVs or kei-style imports if a class opens</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>Bolt at $28,995 (S20); Kia Ray EV, Honda N-VAN e: exist abroad (S16, S17)</td>
+<td>Differentiate on packaging and ownership terms; partner rather than compete</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>Engineering</td>
+<td>Tall, narrow body struggles with side-pole, small-overlap and roof-crush performance at target mass and cost</td>
+<td>3</td>
+<td>5</td>
+<td>15</td>
+<td>FMVSS 214, 216a; IIHS ratings expected by buyers</td>
+<td>CAE crash studies at Gate 1; budget mass for structure</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Retail</td>
+<td>State franchise laws block direct sales in roughly 14–28 states</td>
+<td>5</td>
+<td>3</td>
+<td>15</td>
+<td>S36</td>
+<td>Hybrid model: direct where legal, independent service partners/dealers elsewhere</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>Market</td>
+<td>'Unbranded' is not a meaningful purchase driver; buyers choose on price, range and dealer access</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>No validated research; MUJI Car 1000 was a 1,000-unit limited run (S37)</td>
+<td>Test the proposition explicitly in the validation study; do not rely on it for volume</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Legal</td>
+<td>Descriptive name 'Simple Car' is weak and potentially conflicting (live SIMPLECAR mark, Class 39)</td>
+<td>4</td>
+<td>3</td>
+<td>12</td>
+<td>S42 (aggregator; TSDR not inspected)</td>
+<td>Professional clearance search in Class 12/35/37/39; keep name provisional</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>Operations</td>
+<td>Warranty and recall costs exceed reserve for a first product</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>Model sensitivity: warranty 5% vs 2%</td>
+<td>Conservative reserve; DFMEA/PFMEA; supplier warranty back-charges</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>Policy</td>
+<td>EV demand weakness after federal credit expiry and CAFE reset</td>
+<td>4</td>
+<td>3</td>
+<td>12</td>
+<td>EV share 6.5% in Q3 2026, down ~39% y/y (S11); CAFE reset (S30)</td>
+<td>Evaluate a hybrid/ICE variant only if a compliant, affordable powertrain source exists</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>Engineering</td>
+<td>Range on highway shorter than label due to frontal area</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+<td>Engineering estimate 255 Wh/mi; not tested</td>
+<td>Aero development; honest range communication</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-case-for-abandoning-the-project">The case for abandoning the project</h2>
+<ol>
+<li>Under existing law, the variable-cost floor for the Standard Range Van is $19,045–33,307 across every structure, case, tariff and channel tested. That is above the aspirational price before any fixed cost. Only the hypothetical metropolitan class lowers it (to $16,868 at best), and no combination there is profitable either.</li>
+<li>Even the best combination tested (upside case, joint development, terminal value included) has a negative NPV at a 15% discount rate.</li>
+<li>Break-even needs 21,000–71,000 units a year depending on structure, while a transparent market sizing gives about 18,700, and that already assumes a 12% share for an unknown brand.</li>
+<li>The legal path that would cut cost (a metropolitan vehicle class) does not exist, and in the model it shrinks the market more than it saves.</li>
+<li>The low-cost architectures that make the aspiration look plausible are Chinese. Tariffs, the connected-vehicle rule and buyer trust all work against them.</li>
+<li>Incumbents already sell a better-known EV at $28,995, which is close to the price the Van needs in its best structure.</li>
+</ol>
+<h2 id="assumption-ledger">Assumption ledger</h2>
+<p>Every scalar input of the financial model with its classification. Structure, case, tariff, regulatory-scenario and BOM tables are in the <a href="06-manufacturing-strategy.html">manufacturing report</a> and the workbook.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>ID</th>
+<th>Assumption</th>
+<th>Value</th>
+<th>Unit</th>
+<th>Class</th>
+<th>Confidence</th>
+<th>Sources</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market</td>
+<td><code>us_lv_sales</code></td>
+<td>US new light-vehicle sales (2025)</td>
+<td>16,200,000</td>
+<td>units/yr</td>
+<td>source-estimate</td>
+<td>high</td>
+<td>S38</td>
+<td></td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>under30k_share</code></td>
+<td>Share of new sales under $30,000 (2025)</td>
+<td>15.0%</td>
+<td>share</td>
+<td>source-estimate</td>
+<td>medium</td>
+<td>S22</td>
+<td></td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>metro_share</code></td>
+<td>Share of that demand in metropolitan areas</td>
+<td>80.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td>Verify against Census MSA population and new-vehicle registration data.</td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>body_acceptance</code></td>
+<td>Buyers who would accept a tall microvan body</td>
+<td>20.0%</td>
+<td>share</td>
+<td>hypothetical</td>
+<td>low</td>
+<td></td>
+<td>Primary validation target of the customer study.</td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>bev_acceptance</code></td>
+<td>Of those, buyers able and willing to own a BEV</td>
+<td>35.0%</td>
+<td>share</td>
+<td>hypothetical</td>
+<td>low</td>
+<td>S11, S40</td>
+<td>EV share was ~6.5% of all sales in Q3 2026; the higher figure assumes home/workplace charging and short duty cycles.</td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>fleet_tam</code></td>
+<td>Historic US compact cargo-van demand</td>
+<td>50,000</td>
+<td>units/yr</td>
+<td>source-estimate</td>
+<td>low</td>
+<td>S39</td>
+<td>Transit Connect alone sold 34,596 in 2020; segment has had no US product since 2023.</td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>fleet_bev_fit</code></td>
+<td>Fleet demand suited to a short-range urban BEV</td>
+<td>40.0%</td>
+<td>share</td>
+<td>hypothetical</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Market</td>
+<td><code>entrant_share</code></td>
+<td>Attainable share of SAM for an unknown entrant at maturity</td>
+<td>12.0%</td>
+<td>share</td>
+<td>hypothetical</td>
+<td>low</td>
+<td>S12, S19</td>
+<td>Aggressive for a new brand; Slate's 180k reservations indicate interest in cheap EVs but are not orders.</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td><code>ramp_y1</code></td>
+<td>Production year 1 output vs steady state</td>
+<td>40.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Volume</td>
+<td><code>ramp_y2</code></td>
+<td>Production year 2 output vs steady state</td>
+<td>75.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Price</td>
+<td><code>msrp_std</code></td>
+<td>Modeled MSRP, Standard Range (incl. destination)</td>
+<td>$27,995</td>
+<td>$</td>
+<td>engineering</td>
+<td>low</td>
+<td>S20, S21</td>
+<td>Input, not a target. Required prices are calculated separately.</td>
+</tr>
+<tr>
+<td>Price</td>
+<td><code>lr_premium</code></td>
+<td>Long Range price premium</td>
+<td>$4,000</td>
+<td>$</td>
+<td>creative</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Price</td>
+<td><code>lr_mix</code></td>
+<td>Long Range share of production</td>
+<td>40.0%</td>
+<td>share</td>
+<td>hypothetical</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Price</td>
+<td><code>fleet_discount</code></td>
+<td>Fleet price discount vs MSRP</td>
+<td>8.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Price</td>
+<td><code>aspirational_low</code></td>
+<td>Aspirational entry price (low)</td>
+<td>$14,995</td>
+<td>$</td>
+<td>creative</td>
+<td>high</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Price</td>
+<td><code>aspirational_high</code></td>
+<td>Aspirational entry price (high)</td>
+<td>$18,995</td>
+<td>$</td>
+<td>creative</td>
+<td>high</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vehicle</td>
+<td><code>usable_fraction</code></td>
+<td>Usable share of gross pack energy</td>
+<td>93.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vehicle</td>
+<td><code>consumption_wh_mi</code></td>
+<td>Label-equivalent consumption</td>
+<td>255</td>
+<td>Wh/mi</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td>Tall body (est. CdA ~0.85 m²) penalises highway use; validate by simulation then test.</td>
+</tr>
+<tr>
+<td>Unit cost</td>
+<td><code>battery_cost_kwh</code></td>
+<td>LFP pack cost, landed, non-China cells</td>
+<td>$105</td>
+<td>$/kWh</td>
+<td>source-estimate</td>
+<td>medium</td>
+<td>S09</td>
+<td>BNEF 2025: LFP $81/kWh global, China $84/kWh all chemistries, North America ~44% above China.</td>
+</tr>
+<tr>
+<td>Unit cost</td>
+<td><code>logistics_inbound</code></td>
+<td>Inbound logistics per vehicle</td>
+<td>$450</td>
+<td>$/unit</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Unit cost</td>
+<td><code>scrap_rate</code></td>
+<td>Scrap and rework (share of material)</td>
+<td>1.5%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Unit cost</td>
+<td><code>warranty_rate</code></td>
+<td>Warranty reserve (share of vehicle revenue)</td>
+<td>3.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td>New entrants typically run above incumbent warranty rates of ~2–3%.</td>
+</tr>
+<tr>
+<td>Unit cost</td>
+<td><code>recall_rate</code></td>
+<td>Recall contingency (share of vehicle revenue)</td>
+<td>0.5%</td>
+<td>share</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Unit cost</td>
+<td><code>claims_quarters</code></td>
+<td>Quarters over which reserve is paid out</td>
+<td>12</td>
+<td>quarters</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Channel</td>
+<td><code>direct_cost_unit</code></td>
+<td>Direct sales and delivery cost per retail unit</td>
+<td>$1,100</td>
+<td>$/unit</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Channel</td>
+<td><code>outbound_unit</code></td>
+<td>Outbound freight and pre-delivery per unit</td>
+<td>$850</td>
+<td>$/unit</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Channel</td>
+<td><code>dealer_margin</code></td>
+<td>Dealer partner margin (share of MSRP)</td>
+<td>6.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Channel</td>
+<td><code>dealer_support_unit</code></td>
+<td>Manufacturer dealer support per retail unit</td>
+<td>$250</td>
+<td>$/unit</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>ga_pre_q</code></td>
+<td>G&amp;A per quarter before SOP</td>
+<td>$6,000,000</td>
+<td>$/qtr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>ga_post_q</code></td>
+<td>G&amp;A per quarter after SOP</td>
+<td>$11,000,000</td>
+<td>$/qtr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>sustaining_eng_y</code></td>
+<td>Sustaining engineering after SOP</td>
+<td>$30,000,000</td>
+<td>$/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>marketing_launch</code></td>
+<td>Launch marketing (4 quarters before SOP)</td>
+<td>$40,000,000</td>
+<td>$</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>marketing_fixed_y</code></td>
+<td>Ongoing brand marketing</td>
+<td>$12,000,000</td>
+<td>$/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>marketing_unit</code></td>
+<td>Variable marketing per unit</td>
+<td>$350</td>
+<td>$/unit</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>software_y</code></td>
+<td>Software, security and OTA operations</td>
+<td>$6,000,000</td>
+<td>$/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td>S07</td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>insurance_y</code></td>
+<td>Product liability insurance (fixed)</td>
+<td>$4,000,000</td>
+<td>$/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>insurance_unit</code></td>
+<td>Product liability insurance per unit</td>
+<td>$150</td>
+<td>$/unit</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>service_network_y</code></td>
+<td>Service network, parts depots, support</td>
+<td>$18,000,000</td>
+<td>$/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>delay_cost_q</code></td>
+<td>Cost per quarter of regulatory delay</td>
+<td>$9,000,000</td>
+<td>$/qtr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>parts_rev_vip_y</code></td>
+<td>Parts revenue per vehicle in operation</td>
+<td>$140</td>
+<td>$/vehicle/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed cost</td>
+<td><code>parts_margin</code></td>
+<td>Parts gross margin</td>
+<td>30.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Capital</td>
+<td><code>tooling_life_q</code></td>
+<td>Tooling depreciation life</td>
+<td>20</td>
+<td>quarters</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Capital</td>
+<td><code>facility_life_q</code></td>
+<td>Facility and equipment depreciation life</td>
+<td>40</td>
+<td>quarters</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Capital</td>
+<td><code>tooling_lead_q</code></td>
+<td>Tooling spend window before SOP</td>
+<td>6</td>
+<td>quarters</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Capital</td>
+<td><code>facility_lead_q</code></td>
+<td>Facility spend window before SOP</td>
+<td>8</td>
+<td>quarters</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Working capital</td>
+<td><code>inventory_days</code></td>
+<td>Inventory (days of COGS)</td>
+<td>45</td>
+<td>days</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Working capital</td>
+<td><code>ap_days</code></td>
+<td>Payables (days of material purchases)</td>
+<td>45</td>
+<td>days</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Working capital</td>
+<td><code>fleet_ar_days</code></td>
+<td>Fleet receivables (days)</td>
+<td>30</td>
+<td>days</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Finance</td>
+<td><code>tax_rate</code></td>
+<td>Blended income tax rate</td>
+<td>25.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Finance</td>
+<td><code>nol_limit</code></td>
+<td>NOL usage limit (share of taxable income)</td>
+<td>80.0%</td>
+<td>share</td>
+<td>verified</td>
+<td>high</td>
+<td></td>
+<td>Federal post-2017 NOL rule; state treatment varies.</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td><code>min_cash</code></td>
+<td>Minimum cash balance</td>
+<td>$75,000,000</td>
+<td>$</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Finance</td>
+<td><code>discount_rate</code></td>
+<td>Discount rate (venture-risk adjusted)</td>
+<td>15.0%</td>
+<td>share/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Finance</td>
+<td><code>terminal_growth</code></td>
+<td>Terminal growth (only if terminal value enabled)</td>
+<td>0.0%</td>
+<td>share/yr</td>
+<td>engineering</td>
+<td>low</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Finance</td>
+<td><code>target_ebit_margin</code></td>
+<td>Target steady-state EBIT margin for 'target price'</td>
+<td>6.0%</td>
+<td>share</td>
+<td>engineering</td>
+<td>medium</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="evidence-classes">Evidence classes</h2>
+<ul>
+<li><strong>verified:</strong> fact from a primary or authoritative source</li>
+<li><strong>corporate:</strong> documented company statement, not independently verified</li>
+<li><strong>source-estimate:</strong> estimate derived from a dated third-party source</li>
+<li><strong>engineering:</strong> engineering or financial assumption made in this study</li>
+<li><strong>creative:</strong> creative or product decision</li>
+<li><strong>hypothetical:</strong> scenario value requiring validation</li>
+<li><strong>unresolved:</strong> open question; placeholder only</li>
+</ul></main></body></html>

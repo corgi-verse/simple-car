@@ -1,0 +1,464 @@
+{
+  "generated": "by tools/make_images.py",
+  "supplied": [
+    {
+      "file": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "sha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "size": [
+        1536,
+        1024
+      ],
+      "covers": [
+        "01-brand-identity",
+        "02-vehicle-design-master",
+        "06-product-family (small studies)",
+        "07-everyday-american-life (four vignettes)",
+        "08-retail-and-ownership (storefront sign only)"
+      ],
+      "note": "Supplied as a single composite board (\"Project Prompt Package\"). Original per-image filenames were not supplied; matched by subject."
+    },
+    {
+      "file": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "sha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "size": [
+        1536,
+        1024
+      ],
+      "covers": [
+        "03-interior-architecture",
+        "04-intelligent-packaging",
+        "05-colors-and-materials",
+        "06-product-family"
+      ],
+      "note": "Supplied as a four-panel composite (panels 03/09 to 06/09)."
+    }
+  ],
+  "notSupplied": [
+    {
+      "briefReference": "07-everyday-american-life.png",
+      "handling": "Only the four small vignettes on board A were available; used as-is."
+    },
+    {
+      "briefReference": "08-retail-and-ownership.png",
+      "handling": "Not supplied. Retail direction derived from the storefront blade sign on board A and written guidance; no new imagery generated."
+    },
+    {
+      "briefReference": "09-launch-campaign.png",
+      "handling": "Not supplied. Campaign layouts in the presentation are typographic compositions of the supplied vignettes and are labelled as such."
+    }
+  ],
+  "derived": [
+    {
+      "file": "img/ref/badge-tail.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "01-brand-identity",
+      "subject": "Tail lamp and tailgate lettering study",
+      "intendedUse": "Brand guide: exterior lettering reconsidered",
+      "cropBox": [
+        840,
+        0,
+        1536,
+        202
+      ],
+      "outputSize": [
+        696,
+        202
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/retail-sign.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "08-retail-and-ownership (partial)",
+      "subject": "Blade sign on storefront",
+      "intendedUse": "Retail signage reference",
+      "cropBox": [
+        655,
+        210,
+        890,
+        370
+      ],
+      "outputSize": [
+        352,
+        240
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/seat-label.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "03-interior-architecture",
+      "subject": "Woven seat label",
+      "intendedUse": "Brand guide: soft-goods identification",
+      "cropBox": [
+        655,
+        375,
+        890,
+        535
+      ],
+      "outputSize": [
+        352,
+        240
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/view-front.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "02-vehicle-design-master",
+      "subject": "Front elevation",
+      "intendedUse": "Product showcase",
+      "cropBox": [
+        14,
+        656,
+        222,
+        812
+      ],
+      "outputSize": [
+        312,
+        234
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/view-rear.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "02-vehicle-design-master",
+      "subject": "Rear elevation",
+      "intendedUse": "Product showcase",
+      "cropBox": [
+        222,
+        656,
+        398,
+        812
+      ],
+      "outputSize": [
+        264,
+        234
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/view-side-open.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "02-vehicle-design-master",
+      "subject": "Side, sliding door open",
+      "intendedUse": "Product showcase / packaging",
+      "cropBox": [
+        398,
+        656,
+        664,
+        812
+      ],
+      "outputSize": [
+        399,
+        234
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/view-rear-open.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "02-vehicle-design-master",
+      "subject": "Rear, tailgate open with cargo",
+      "intendedUse": "Product showcase / packaging",
+      "cropBox": [
+        676,
+        656,
+        900,
+        812
+      ],
+      "outputSize": [
+        336,
+        234
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/hero-commute.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "07-everyday-american-life",
+      "subject": "Van at curb (caption band removed by crop)",
+      "intendedUse": "Presentation hero",
+      "cropBox": [
+        8,
+        822,
+        256,
+        984
+      ],
+      "outputSize": [
+        372,
+        243
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/life-commute.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "07-everyday-american-life",
+      "subject": "Commute: van at curb",
+      "intendedUse": "Campaign / use cases",
+      "cropBox": [
+        8,
+        822,
+        256,
+        1016
+      ],
+      "outputSize": [
+        372,
+        291
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/life-explore.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "07-everyday-american-life",
+      "subject": "Explore: lakeside camp",
+      "intendedUse": "Campaign / use cases",
+      "cropBox": [
+        260,
+        822,
+        526,
+        1016
+      ],
+      "outputSize": [
+        399,
+        291
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/life-create.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "07-everyday-american-life",
+      "subject": "Create: coffee cart",
+      "intendedUse": "Campaign / use cases",
+      "cropBox": [
+        529,
+        822,
+        756,
+        1016
+      ],
+      "outputSize": [
+        340,
+        291
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/life-live.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "07-everyday-american-life",
+      "subject": "Live: family at school",
+      "intendedUse": "Campaign / use cases",
+      "cropBox": [
+        759,
+        822,
+        1000,
+        1016
+      ],
+      "outputSize": [
+        362,
+        291
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/family-board.webp",
+      "origin": "assets-src/reference/board-A_brand-identity_vehicle-master_lifestyle.webp",
+      "originSha256": "0910b218392d434e78b4a1e411d166c5c94eee9cd1488065869f8ea1390d14d4",
+      "briefReference": "06-product-family",
+      "subject": "Van, Compact, Pickup, Wagon studies",
+      "intendedUse": "Product family",
+      "cropBox": [
+        918,
+        636,
+        1530,
+        760
+      ],
+      "outputSize": [
+        612,
+        124
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/interior-dash.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "03-interior-architecture",
+      "subject": "Instrument panel and front seats",
+      "intendedUse": "Interior section",
+      "cropBox": [
+        0,
+        150,
+        745,
+        437
+      ],
+      "outputSize": [
+        745,
+        287
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/interior-details.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "03-interior-architecture",
+      "subject": "Fabric, controls, power, steering, screen",
+      "intendedUse": "Interior section",
+      "cropBox": [
+        0,
+        440,
+        745,
+        560
+      ],
+      "outputSize": [
+        745,
+        120
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/packaging-cabin.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "04-intelligent-packaging",
+      "subject": "Cabin with sliding door open",
+      "intendedUse": "Packaging section",
+      "cropBox": [
+        752,
+        134,
+        1252,
+        386
+      ],
+      "outputSize": [
+        500,
+        252
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/packaging-uses.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "04-intelligent-packaging",
+      "subject": "Cargo, folded seats, bicycle, sleep setup",
+      "intendedUse": "Packaging section",
+      "cropBox": [
+        765,
+        395,
+        1530,
+        516
+      ],
+      "outputSize": [
+        765,
+        121
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/colors-lineup.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "05-colors-and-materials",
+      "subject": "Five exterior colors, front three-quarter",
+      "intendedUse": "Configurator / colors",
+      "cropBox": [
+        0,
+        698,
+        745,
+        890
+      ],
+      "outputSize": [
+        745,
+        192
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/materials-swatches.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "05-colors-and-materials",
+      "subject": "Interior material swatches",
+      "intendedUse": "Configurator / materials",
+      "cropBox": [
+        410,
+        920,
+        740,
+        1012
+      ],
+      "outputSize": [
+        495,
+        138
+      ],
+      "modifications": "Cropped; Lanczos upscale x1.5; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    },
+    {
+      "file": "img/ref/family-lineup.webp",
+      "origin": "assets-src/reference/board-B_interior_packaging_colors_family.webp",
+      "originSha256": "38d98592f7d31e6028a236c7d172fdb1deb417f2a80d633c75ff1e51e70cfe74",
+      "briefReference": "06-product-family",
+      "subject": "Family lineup at sunset",
+      "intendedUse": "Product family",
+      "cropBox": [
+        752,
+        690,
+        1536,
+        830
+      ],
+      "outputSize": [
+        784,
+        140
+      ],
+      "modifications": "Cropped; re-encoded WebP q86. No retouching, compositing or generative alteration.",
+      "status": "Concept-design intent. Not a production photograph, measured drawing or evidence of manufacturer participation."
+    }
+  ],
+  "generatedVectors": [
+    {
+      "file": "brand/simple-car-wordmark.svg",
+      "origin": "Outlined from TeX Gyre Heros Bold (GUST Font License) by tools/make_brand.py",
+      "status": "Working wordmark; production version should be redrawn from a licensed Helvetica Now / Neue Haas master."
+    },
+    {
+      "file": "js/van-svg.js",
+      "origin": "Hand-built schematic side elevation following board A proportions",
+      "status": "Visualization only; not CAD, not dimensionally certified."
+    }
+  ]
+}

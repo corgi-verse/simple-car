@@ -1,0 +1,163 @@
+// Browser acceptance tests: rendering, interactions, responsive layout and accessibility.
+// Usage: node tests/e2e.mjs [--shots]   (requires Playwright with Chromium; axe-core from npm)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', 'site');
+const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const SHOTS = process.argv.includes('--shots');
+const shotDir = path.join(here, '..', 'artifacts');
+if (SHOTS) fs.mkdirSync(shotDir, { recursive: true });
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+const server = http.createServer((req, res) => {
+  const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  const file = fs.existsSync(p) && fs.statSync(p).isDirectory() ? path.join(p, 'index.html') : p;
+  if (!file.startsWith(root) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((r) => server.listen(0, r));
+const base = `http://localhost:${server.address().port}/`;
+
+const results = [];
+const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ' — ' + detail : ''}`); };
+
+const browser = await chromium.launch();
+async function open(url, viewport) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('requestfailed', (r) => errors.push('request failed: ' + r.url()));
+  await page.goto(base + url, { waitUntil: 'networkidle' });
+  return { page, errors };
+}
+async function scrollThrough(page) {
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 25)); } window.scrollTo(0, 0); });
+  await page.waitForTimeout(300);
+}
+async function axe(page, label) {
+  await page.addScriptTag({ content: axeSrc });
+  const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, sample: v.nodes[0]?.target?.join(' ') })));
+  const serious = r.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  check(`${label}: axe WCAG 2.1 AA — no serious/critical violations`, serious.length === 0, serious.map((v) => `${v.id}×${v.n} (${v.sample})`).join('; ') || `${r.length} minor`);
+}
+
+const viewports = { desktop: { width: 1366, height: 900 }, mobile: { width: 390, height: 844 } };
+for (const [vpName, vp] of Object.entries(viewports)) {
+  for (const pg of ['index.html', 'workshop.html', 'reports/01-executive-assessment.html']) {
+    const { page, errors } = await open(pg, vp);
+    await scrollThrough(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`${vpName} ${pg}: no horizontal overflow`, overflow <= 0, `${overflow}px`);
+    const broken = await page.evaluate(async () => {
+      await Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; setTimeout(r, 5000); }); }));
+      return [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.src);
+    });
+    check(`${vpName} ${pg}: all images load`, broken.length === 0, broken.join(', '));
+    check(`${vpName} ${pg}: no console errors or failed requests`, errors.length === 0, errors.join(' | '));
+    if (vpName === 'desktop') await axe(page, pg);
+    if (SHOTS) await page.screenshot({ path: path.join(shotDir, `${vpName}-${pg.replace(/\W+/g, '_')}.png`), fullPage: true });
+    await page.close();
+  }
+}
+
+// --- Presentation interactions
+{
+  const { page } = await open('index.html', viewports.desktop);
+  const fill0 = await page.locator('#van-stage svg path').first().getAttribute('fill');
+  await page.locator('label[for="ext-terracotta"]').click();
+  const fill1 = await page.locator('#van-stage svg path').first().getAttribute('fill');
+  check('configurator: color choice recolours the vehicle', fill0 !== fill1 && fill1.toUpperCase() === '#DD5A2B', `${fill0} → ${fill1}`);
+  const p0 = await page.locator('#config-price').textContent();
+  await page.locator('label[for="bat-lr"]').click();
+  const p1 = await page.locator('#config-price').textContent();
+  const r1 = await page.locator('#config-kv').textContent();
+  check('configurator: Long Range changes price and range', p0 !== p1 && /52 kWh/.test(r1), `${p0} → ${p1}`);
+  await page.locator('label[for="seat-2"]').click();
+  check('configurator: seating choice updates plan', /2 seats \+ cargo/.test(await page.locator('#van-stage').innerHTML()));
+  await page.locator('label[for="plan-flat"]').click();
+  check('packaging: flat-load mode updates note', /Flat load/.test(await page.locator('#plan-note').textContent()));
+  // keyboard: swatches reachable and operable
+  await page.locator('#ext-sage').focus();
+  await page.keyboard.press('ArrowRight');
+  const kb = await page.locator('#van-stage svg path').first().getAttribute('fill');
+  check('configurator: keyboard arrow keys change color', kb.toUpperCase() === '#7F9AAE', kb);
+  await page.close();
+}
+
+// --- Workshop interactions
+{
+  const { page } = await open('workshop.html', viewports.desktop);
+  const fig = async () => page.locator('#fin-figures').textContent();
+  const f0 = await fig();
+  await page.selectOption('#c-structure', 'C');
+  await page.waitForTimeout(100);
+  const f1 = await fig();
+  check('financial: structure switch changes results', f0 !== f1);
+  check('financial: structure synced to URL', page.url().includes('s=C'));
+  await page.selectOption('#c-case', 'downside');
+  await page.waitForTimeout(100);
+  check('financial: case switch changes results', (await fig()) !== f1);
+  const tag = await page.locator('[data-scenario]').first().textContent();
+  check('scenario tag reflects state', /C · Joint development/.test(tag) && /Downside/.test(tag), tag.trim().slice(0, 80));
+  const s0 = await page.locator('#sens-figures').textContent();
+  await page.locator('#sl-volume').fill('1.5');
+  await page.waitForTimeout(100);
+  check('sensitivity: slider updates results', s0 !== (await page.locator('#sens-figures').textContent()));
+  const t0 = await page.locator('#ch-tornado').innerHTML();
+  await page.selectOption('#tor-metric', 'req');
+  check('sensitivity: tornado metric switch redraws', t0 !== (await page.locator('#ch-tornado').innerHTML()));
+  await page.locator('label[for="reg-B"]').click();
+  await page.waitForTimeout(100);
+  check('regulatory: Scenario B panel shows and model switches', (await page.locator('#reg-panel-B').isVisible()) && (await page.locator('#c-reg').inputValue()) === 'B');
+  const m0 = await page.locator('#funnel').textContent();
+  await page.locator('#mi-entrant_share').fill('0.2');
+  await page.waitForTimeout(100);
+  check('market: editing an assumption changes sizing', m0 !== (await page.locator('#funnel').textContent()));
+  const tc0 = await page.locator('#tco-table').textContent();
+  await page.locator('#t-miles_yr').fill('15000');
+  await page.waitForTimeout(100);
+  check('TCO: changing mileage recalculates', tc0 !== (await page.locator('#tco-table').textContent()));
+  await page.locator('label[for="st-bs"]').click();
+  check('statements: balance sheet view renders', /Total assets/.test(await page.locator('#stmt-table').textContent()));
+  await page.locator('#src-q').fill('tariff');
+  const rows = await page.locator('#src-table tbody tr').count();
+  check('evidence: source search filters', rows > 0 && rows < 44, `${rows} rows`);
+  await page.locator('#src-q').fill('');
+  check('evidence: source anchors exist for chips', (await page.locator('#src-S07').count()) === 1);
+  await page.locator('#c-reset').click();
+  await page.waitForTimeout(100);
+  check('reset returns to base case', (await page.locator('#c-structure').inputValue()) === 'D' && !page.url().includes('s='));
+  const integ = await page.locator('#integrity').textContent();
+  check('financial: integrity line reports balanced', /Balanced/.test(integ));
+  await page.close();
+}
+// --- Shared scenario link
+{
+  const { page } = await open('workshop.html?s=C&c=upside&r=A', viewports.desktop);
+  check('URL scenario is restored on load', (await page.locator('#c-structure').inputValue()) === 'C' && (await page.locator('#c-case').inputValue()) === 'upside');
+  await page.close();
+}
+// --- Reduced motion
+{
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(base + 'index.html');
+  const sb = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+  check('reduced motion disables smooth scrolling', sb === 'auto', sb);
+  await ctx.close();
+}
+
+await browser.close();
+server.close();
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);
+process.exit(failed.length ? 1 : 0);

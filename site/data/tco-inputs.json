@@ -1,0 +1,28 @@
+{
+  "asOf": "2026-12-02",
+  "common": [
+    {"id": "years", "label": "Ownership period", "value": 5, "unit": "years", "class": "engineering", "sources": ["S24"]},
+    {"id": "miles_yr", "label": "Miles per year (metro use)", "value": 10000, "unit": "mi/yr", "class": "engineering", "sources": [], "note": "Below the 14,200 mi all-vehicle average reported from the 2022 NHTS; metro second-vehicle use."},
+    {"id": "elec_home", "label": "Home electricity", "value": 0.182, "unit": "$/kWh", "class": "source-estimate", "sources": ["S26"]},
+    {"id": "public_share", "label": "Share of charging done on public DC/L2", "value": 0.20, "unit": "share", "class": "engineering", "sources": ["S40"]},
+    {"id": "elec_public", "label": "Public charging price", "value": 0.48, "unit": "$/kWh", "class": "engineering", "sources": []},
+    {"id": "charge_eff", "label": "Wall-to-battery charging efficiency", "value": 0.88, "unit": "share", "class": "engineering", "sources": []},
+    {"id": "gas", "label": "Regular gasoline", "value": 3.91, "unit": "$/gal", "class": "verified", "sources": ["S27"]},
+    {"id": "apr_new", "label": "New-vehicle loan APR", "value": 0.07, "unit": "share/yr", "class": "source-estimate", "sources": ["S23"]},
+    {"id": "apr_used", "label": "Used-vehicle loan APR", "value": 0.106, "unit": "share/yr", "class": "source-estimate", "sources": ["S23"]},
+    {"id": "term_months", "label": "Loan term", "value": 60, "unit": "months", "class": "engineering", "sources": ["S23"]},
+    {"id": "down_share", "label": "Down payment", "value": 0.10, "unit": "share", "class": "engineering", "sources": []},
+    {"id": "sales_tax", "label": "Sales tax", "value": 0.06, "unit": "share", "class": "engineering", "sources": []},
+    {"id": "fees", "label": "Title, registration and documentation fees", "value": 600, "unit": "$", "class": "engineering", "sources": []},
+    {"id": "insurance_base", "label": "Full-coverage insurance, national average", "value": 2697, "unit": "$/yr", "class": "source-estimate", "sources": ["S25"]},
+    {"id": "home_charger", "label": "Level 2 home charger installed (BEV)", "value": 1400, "unit": "$", "class": "engineering", "sources": []}
+  ],
+  "vehicles": [
+    {"id": "sc_model", "label": "Simple Car Van SR at modeled MSRP", "price": "model:msrp", "kind": "bev", "whMi": 255, "insFactor": 0.95, "maintMi": 0.045, "residual5": 0.30, "used": false, "class": "hypothetical", "note": "Price follows the financial model input. Residual discounted for an unfamiliar brand."},
+    {"id": "sc_required", "label": "Simple Car Van SR at break-even MSRP", "price": "model:required", "kind": "bev", "whMi": 255, "insFactor": 0.95, "maintMi": 0.045, "residual5": 0.30, "used": false, "class": "hypothetical", "note": "Price the model says is needed for steady-state EBIT break-even in the selected scenario."},
+    {"id": "sc_aspiration", "label": "Simple Car Van at aspirational $18,995", "price": 18995, "kind": "bev", "whMi": 255, "insFactor": 0.95, "maintMi": 0.045, "residual5": 0.30, "used": false, "class": "hypothetical", "note": "Not supported by the financial model; shown for comparison only."},
+    {"id": "bolt", "label": "2027 Chevrolet Bolt LT", "price": 28995, "kind": "bev", "whMi": 285, "insFactor": 1.05, "maintMi": 0.045, "residual5": 0.36, "used": false, "class": "corporate", "sources": ["S20"], "note": "Price incl. destination (GM). Efficiency and residual are estimates."},
+    {"id": "venue", "label": "2026 Hyundai Venue (gasoline)", "price": 22650, "kind": "ice", "mpg": 31, "insFactor": 0.95, "maintMi": 0.085, "residual5": 0.45, "used": false, "class": "secondary", "sources": ["S21"], "note": "Price incl. destination as reported; mpg and residual are estimates."},
+    {"id": "used", "label": "Used compact sedan, ~3 years old (gasoline)", "price": 21000, "kind": "ice", "mpg": 33, "insFactor": 0.90, "maintMi": 0.10, "residual5": 0.42, "used": true, "class": "engineering", "note": "Illustrative used purchase; all values are estimates."}
+  ]
+}

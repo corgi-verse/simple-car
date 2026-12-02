@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-12-02",
+  "note": "Preliminary engineering estimates for planning. No CAD, CAE, prototype or test exists.",
+  "massBudgetKg": [
+    {"item": "Body-in-white incl. closures structure", "kg": 300},
+    {"item": "Closures (doors, sliding mechanisms, tailgate) trim and glass", "kg": 70},
+    {"item": "Seats, interior trim, IP, HVAC module", "kg": 125},
+    {"item": "Suspension, steering, brakes, wheels and tires", "kg": 210},
+    {"item": "E-drive (motor, inverter, reducer)", "kg": 75},
+    {"item": "Battery pack, 37 kWh LFP cell-to-pack (≈ 150 Wh/kg)", "kg": 247, "lrKg": 347},
+    {"item": "Thermal system (heat pump, battery loop)", "kg": 30},
+    {"item": "LV electrical, harness, HMI, ADAS", "kg": 45},
+    {"item": "Exterior trim, lighting, bumpers", "kg": 40},
+    {"item": "Restraints, fluids, NVH and miscellaneous", "kg": 45}
+  ],
+  "references": [
+    {"label": "Wuling Zhiguang EV curb mass (17.6 kWh, 1,530 mm wide)", "kg": 892, "source": "S14"},
+    {"label": "Changan Ruixing EM60 curb mass (41.9 kWh van)", "kg": 1535, "source": "S18"}
+  ],
+  "gvwr": {"perSeatLb": 150, "seats": 4, "cargoLb": 150, "lsvLimitLb": 3000},
+  "energy": {"consumptionWhMi": 255, "usableFraction": 0.93, "acKw": 11, "dcPeakKwSR": 60, "dcPeakKwLR": 80, "note": "DC 10–80% target ≈ 30 min; to be validated with the cell supplier's charge map."}
+}
