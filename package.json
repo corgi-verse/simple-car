@@ -2,18 +2,27 @@
   "name": "simple-car",
   "version": "1.0.0",
   "private": true,
-  "description": "Simple Car: independent speculative automotive venture study and interactive workshop.",
+  "description": "Simple Car: an independent, speculative automotive venture study and interactive product-vision site.",
   "type": "module",
   "scripts": {
-    "build": "python3 tools/make_images.py && python3 tools/make_brand.py && python3 tools/build_workbook.py && python3 tools/build_reports.py",
-    "build:data": "python3 tools/build_workbook.py && python3 tools/build_reports.py",
+    "build": "python3 tools/make_images.py && python3 tools/make_brand.py && python3 tools/build_workbook.py && python3 tools/build_reports.py && node tools/export_data.mjs && python3 tools/make_og.py && node tools/build_story.mjs",
+    "build:data": "python3 tools/build_workbook.py && python3 tools/build_reports.py && node tools/export_data.mjs",
+    "build:story": "node tools/build_story.mjs",
     "test": "node --test tests/*.test.mjs",
     "verify:workbook": "python3 tools/verify_workbook.py",
-    "e2e": "node tests/e2e.mjs",
+    "e2e": "playwright install chromium && node tests/e2e.mjs",
     "serve": "python3 -m http.server 8080 -d site"
   },
   "devDependencies": {
-    "axe-core": "4.10.2"
+    "@google/model-viewer": "4.4.0",
+    "axe-core": "4.10.2",
+    "playwright": "1.55.0"
   },
-  "license": "UNLICENSED"
+  "license": "MIT",
+  "author": "Hayden Lindley",
+  "homepage": "https://corgi-verse.github.io/simple-car/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/corgi-verse/simple-car.git"
+  }
 }

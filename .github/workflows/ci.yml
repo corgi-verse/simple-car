@@ -9,15 +9,46 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
       - run: npm ci
+      - run: python -m pip install -r requirements.txt
       - name: Unit tests (engine, accounting identities, TCO, source integrity)
         run: npm test
+      - name: Full build (images, brand, workbook, reports, exports, story)
+        run: npm run build
+      - name: Generated artifacts must not drift
+        run: git diff --exit-code
       - name: Reports contain no unresolved placeholders
         run: "! grep -R --include=*.html --exclude=12-technical-documentation.html -n '{{[a-z_]*}}' site/reports"
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser acceptance, accessibility and performance checks
+        run: node tests/e2e.mjs --shots
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-screenshots
+          path: artifacts/
+          if-no-files-found: ignore

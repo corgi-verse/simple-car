@@ -16,7 +16,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT_DIR = Path("/usr/share/texmf/fonts/opentype/public/tex-gyre")
+FONT_DIR = ROOT / "assets-src" / "fonts" / "tex-gyre"
 BOLD = FONT_DIR / "texgyreheros-bold.otf"
 REG = FONT_DIR / "texgyreheros-regular.otf"
 OUT = ROOT / "site" / "brand"
@@ -87,7 +87,7 @@ def main():
     # Self-hosted web fonts (WOFF2) so non-Apple devices render a Helvetica-like face.
     FONTS_OUT.mkdir(parents=True, exist_ok=True)
     for src, nm in ((REG, "heros-regular"), (BOLD, "heros-bold")):
-        f = TTFont(src)
+        f = TTFont(src, recalcTimestamp=False)
         f.flavor = "woff2"
         f.save(FONTS_OUT / f"{nm}.woff2")
     (FONTS_OUT / "LICENSE-GUST.txt").write_text(

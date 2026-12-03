@@ -8,6 +8,9 @@ Run:  python3 tools/build_workbook.py [--out path] [--set name=value ...]
 """
 import argparse
 import json
+import os
+import zipfile
+from datetime import datetime
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -617,8 +620,33 @@ def build(out: Path, overrides: dict):
 
     wb.move_sheet("Checks", offset=-(len(wb.sheetnames) - 2))
     out.parent.mkdir(parents=True, exist_ok=True)
+    wb.properties.created = datetime(2026, 12, 2, 0, 0, 0)
+    wb.properties.modified = datetime(2026, 12, 2, 0, 0, 0)
+    wb.properties.creator = "Simple Car study"
+    wb.properties.lastModifiedBy = "Simple Car study"
     wb.save(out)
+    _normalize_zip(out)
     return {"quarterly_rows": R, "annual_rows": ANN, "tco_total_row": TCO_TOTAL_ROW, "tco_cols": len(TCO["vehicles"])}
+
+
+def _normalize_zip(path):
+    """Rewrite the XLSX archive with fixed timestamps so builds are reproducible."""
+    tmp = path.with_name(path.name + ".tmp")
+    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            info = zipfile.ZipInfo(item.filename, (2026, 12, 2, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = item.external_attr
+            data = zin.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                data = data.replace(b"<dcterms:modified", b"<dcterms:modified", 1)
+                text = data.decode("utf-8")
+                text = text.replace("2026-12-02T00:00:00Z</dcterms:modified>", "2026-12-02T00:00:00Z</dcterms:modified>")
+                import re
+                text = re.sub(r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)", r"\g<1>2026-12-02T00:00:00Z\g<2>", text)
+                data = text.encode("utf-8")
+            zout.writestr(info, data)
+    os.replace(tmp, path)
 
 
 if __name__ == "__main__":
