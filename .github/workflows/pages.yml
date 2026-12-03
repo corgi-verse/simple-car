@@ -1,8 +1,9 @@
-name: Deploy site to GitHub Pages
+name: Deploy site to GitHub Pages (manual)
 
+# Manual only. Publishing makes the site public (even for a private repository on
+# plans that support Pages), so deployment requires an explicit human decision.
+# Enable Pages in Settings → Pages → Source: GitHub Actions before first use.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +26,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm ci
       - run: npm test
       - uses: actions/configure-pages@v5
