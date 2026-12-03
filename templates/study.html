@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="author" content="{{author}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Car">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image_abs}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta_title}}">
+<meta name="twitter:description" content="{{meta_description}}">
+<meta name="twitter:image" content="{{og_image_abs}}">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="132" height="21"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../">Story</a>
+      <a href="../presentation.html">Presentation</a>
+      <a href="../workshop.html">Workshop</a>
+      <a href="../data/">Data</a>
+      <a href="../study/" aria-current="page">Study</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Published study · Version {{version}}</p>
+    <h1>The study, in full.</h1>
+    <p class="lede">Twelve reports, an asset manifest, a financial model and the data behind them. The short argument is on the <a href="../">story page</a>; this is the working record.</p>
+    <p class="meta">Hayden Lindley · Independent market researcher, US urban mobility · Model inputs dated {{asof}}</p>
+    <div class="btn-row" style="margin-top:18px">
+      <a class="btn" href="../downloads/simple-car-study.md" download>Download the study (.md)</a>
+      <a class="btn secondary" href="../downloads/simple-car-financial-model.xlsx">Financial workbook (.xlsx)</a>
+      <a class="btn secondary" href="../data/">Data and model</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="reports-h">
+    <h2 id="reports-h">Reports</h2>
+    <p class="small muted">The HTML reports are generated from the same source as the model. Every figure in them is recalculated on build, not typed by hand.</p>
+    <ol class="report-list">{{report_list}}</ol>
+  </section>
+
+  <section id="cite" aria-labelledby="cite-h">
+    <h2 id="cite-h">Cite this study</h2>
+    <div class="cite-box">
+      <p>Lindley, Hayden (2026). <i>Simple Car: an independent speculative automotive venture study</i> (Version {{version}}). Corgi-Verse. <a href="{{site_url}}">{{site_url}}</a>. Licensed CC BY 4.0.</p>
+      <p class="small muted">No DOI. If you use the model, cite the model inputs and engine separately; see <a href="../data/#cite">the data page</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-h">
+    <h2 id="what-h">What this is, and is not</h2>
+    <div class="grid-2">
+      <div>
+        <h3>This is</h3>
+        <ul>
+          <li>An independent, speculative product and venture study.</li>
+          <li>An open financial model with classified assumptions and dated sources.</li>
+          <li>A design study for a four-seat electric microvan for US cities.</li>
+          <li>A public argument that can be checked, reused and attacked.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>This is not</h3>
+        <ul>
+          <li>A company, a product, an offer or an investment solicitation.</li>
+          <li>Evidence of manufacturer, supplier or licensor involvement. None has been contacted.</li>
+          <li>Validated cost, demand, mass, range or crash performance.</li>
+          <li>A prediction that the van will be built.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="callout-line"><b>The verdict stands:</b> do not fund a vehicle programme. Fund a small validation phase only if a partner and the evidence justify it.</p>
+  </section>
+
+  <section aria-labelledby="limits-h">
+    <h2 id="limits-h">Reuse and its limits</h2>
+    <p>The inputs, exports, workbook and engine are published for reuse under CC BY 4.0 (data and prose) and MIT (code). They are modelled assumptions and scenario outputs, not measurements, quotations or forecasts.</p>
+    <ul>
+      <li>No supplier quotation exists; costs are public benchmarks and engineering estimates.</li>
+      <li>Demand and share are desk-research hypotheses; no survey was fielded.</li>
+      <li>Mass, range and crash performance are targets; no CAD, CAE or test.</li>
+      <li>Scenario B is a hypothetical vehicle class; it does not exist in US law.</li>
+      <li>Reference boards and derived crops are excluded from the CC BY licence; see <a href="../licensing/">licensing and provenance</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap page-footer">
+  <p style="margin:0"><b>Simple Car</b> · independent speculative study · Version {{version}} · as of {{asof_long}}.</p>
+  <div class="links">
+    <a href="../">Story</a>
+    <a href="../workshop.html">Workshop</a>
+    <a href="../data/">Data</a>
+    <a href="../licensing/">Licensing</a>
+    <a href="https://github.com/corgi-verse/simple-car" rel="noopener">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

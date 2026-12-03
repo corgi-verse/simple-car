@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://corgi-verse.github.io/simple-car/sitemap.xml

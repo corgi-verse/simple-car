@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="author" content="{{author}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Car">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image_abs}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta_title}}">
+<meta name="twitter:description" content="{{meta_description}}">
+<meta name="twitter:image" content="{{og_image_abs}}">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="132" height="21"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../">Story</a>
+      <a href="../workshop.html">Workshop</a>
+      <a href="../study/">Study</a>
+      <a href="../data/">Data</a>
+      <a href="../licensing/" aria-current="page">Licensing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Licensing · provenance · reuse</p>
+    <h1>What you may reuse.</h1>
+    <p class="lede">The code is MIT. The written study, reports, data and original imagery are CC BY 4.0. Reference boards, crops and the vehicle design are not. The point of publishing is reuse; the point of the exclusions is to avoid granting rights that are not the author’s to grant.</p>
+    <p class="meta">Version {{version}} · as of {{asof_long}} · repository <a href="{{repo_url}}">{{repo_url}}</a></p>
+  </header>
+
+  <section aria-labelledby="summary-h">
+    <h2 id="summary-h">At a glance</h2>
+    <div class="license-summary">
+      <div class="license-card">
+        <h3>Code — MIT</h3>
+        <p>The model engine, build tools, site scripts and tests. Copy, modify and distribute with the copyright notice. Full text in <code>LICENSE</code>.</p>
+      </div>
+      <div class="license-card">
+        <h3>Study — CC BY 4.0</h3>
+        <p>Reports, prose, the workbook, JSON inputs and CSV exports, and original diagrams and renders. Reuse with attribution; adaptations must be indicated.</p>
+      </div>
+      <div class="license-card">
+        <h3>Reference imagery — excluded</h3>
+        <p>Supplied boards and derived crops are reference material. They are not licensed for reuse. Third-party reports and fonts keep their own terms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="attrib-h">
+    <h2 id="attrib-h">How to attribute</h2>
+    <p>For the study or data, use the citation below. For code, keep the MIT notice. If you adapt the model or text, say what you changed.</p>
+    <div class="cite-box">
+      <p>Lindley, Hayden (2026). <i>Simple Car: an independent speculative automotive venture study</i> (Version {{version}}). Corgi-Verse. <a href="{{site_url}}">{{site_url}}</a>. Licensed CC BY 4.0.</p>
+    </div>
+    <pre>@misc{lindley2026simplecar,
+  author       = {Lindley, Hayden},
+  title        = {Simple Car: an independent speculative automotive venture study},
+  year         = {2026},
+  version      = {{{version}}},
+  publisher    = {Corgi-Verse},
+  howpublished = {\url{ {{site_url}} }},
+  note         = {AI-assisted research and build. Licensed CC BY 4.0.}
+}</pre>
+  </section>
+
+  <section aria-labelledby="covered-h">
+    <h2 id="covered-h">What is covered</h2>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Material</th><th scope="col">Licence</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>site/js/model.js</code>, tools, tests, site scripts</th><td>MIT</td><td>Copyright 2026 Hayden Lindley. See <code>LICENSE</code>.</td></tr>
+        <tr><th scope="row">Reports, prose and <code>docs/</code></th><td>CC BY 4.0</td><td>Attribution required; indicate changes.</td></tr>
+        <tr><th scope="row"><code>site/data/*.json</code> and CSV exports</th><td>CC BY 4.0</td><td>Modelled assumptions and outputs, not measurements.</td></tr>
+        <tr><th scope="row">Workbook <code>.xlsx</code></th><td>CC BY 4.0</td><td>Formula-driven mirror of the engine.</td></tr>
+        <tr><th scope="row">Original diagrams and the hero render</th><td>CC BY 4.0</td><td>Generated for this study from the original 3D model.</td></tr>
+        <tr><th scope="row">Reference boards, supplied files and derived crops</th><td>Excluded</td><td>Rights retained by the supplier or commissioner; reference only.</td></tr>
+        <tr><th scope="row">3D model (<code>.blend</code>, <code>.glb</code>)</th><td>Published for verification</td><td>Design rights in the vehicle are reserved. Not a production design or a licence to manufacture.</td></tr>
+        <tr><th scope="row">TeX Gyre Heros font files</th><td>GUST Font License</td><td>Separate licence in <code>assets-src/fonts/tex-gyre/LICENSE-GUST.txt</code>.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="design-h">
+    <h2 id="design-h">Design rights</h2>
+    <p class="callout-line">The van is a speculative design study, not a production vehicle. Publishing the model and images does not grant a right to manufacture the vehicle or to use the Simple Car name. “Simple Car” is a provisional working name and has not been cleared as a trademark; a live SIMPLECAR mark exists in Class 39.</p>
+  </section>
+
+  <section aria-labelledby="prov-h">
+    <h2 id="prov-h">Provenance</h2>
+    <p>Reference imagery was supplied for the design study. Each derived crop is recorded in <code>asset-manifest.json</code> with its origin hash, crop box and modification. The files below are excluded from the CC BY grant.</p>
+    <h3>Supplied reference files</h3>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">File</th><th scope="col">Covers</th><th scope="col">Status</th></tr></thead>
+      <tbody>{{supplied_rows}}</tbody>
+    </table></div>
+    <h3>Derived crops used on the site</h3>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">File</th><th scope="col">Subject</th><th scope="col">Status</th></tr></thead>
+      <tbody>{{ref_rows}}</tbody>
+    </table></div>
+    <h3>Generated vectors</h3>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">File</th><th scope="col">Origin</th><th scope="col">Status</th></tr></thead>
+      <tbody>{{vector_rows}}</tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="third-h">
+    <h2 id="third-h">Third-party material</h2>
+    <p>The study cites third-party reports, articles and datasets. They are linked and summarised, not redistributed. Their terms remain with their publishers. The workbook and site do not include third-party images beyond the supplied reference boards described above.</p>
+    <p>No personal contact details are stored in the data or exports. For reuse questions, use the mail link on the <a href="../#close">study home page</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap page-footer">
+  <p style="margin:0"><b>Simple Car</b> · licensing and provenance · Version {{version}} · as of {{asof_long}}.</p>
+  <div class="links">
+    <a href="../">Story</a>
+    <a href="../workshop.html">Workshop</a>
+    <a href="../study/">Study</a>
+    <a href="../data/">Data</a>
+    <a href="{{repo_url}}">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

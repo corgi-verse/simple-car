@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Simple Car — an independent study of a $19,000 electric microvan</title>
+<meta name="description" content="A speculative four-seat electric microvan for US cities, with an open financial model. The demand case is credible; at current costs the van cannot be built for $19,000.">
+<meta name="author" content="Hayden Lindley">
+<link rel="canonical" href="https://corgi-verse.github.io/simple-car/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simple Car">
+<meta property="og:title" content="Simple Car — an independent study of a $19,000 electric microvan">
+<meta property="og:description" content="A speculative four-seat electric microvan for US cities, with an open financial model. The demand case is credible; at current costs the van cannot be built for $19,000.">
+<meta property="og:url" content="https://corgi-verse.github.io/simple-car/">
+<meta property="og:image" content="https://corgi-verse.github.io/simple-car/img/og/story.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Simple Car concept van, a compact silver electric microvan, on a dark wet surface.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simple Car — an independent study of a $19,000 electric microvan">
+<meta name="twitter:description" content="A speculative four-seat electric microvan for US cities, with an open financial model. The demand case is credible; at current costs the van cannot be built for $19,000.">
+<meta name="twitter:image" content="https://corgi-verse.github.io/simple-car/img/og/story.png">
+<meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/heros-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero/poster-1200.avif" imagesrcset="img/hero/poster-1200.avif 1200w, img/hero/poster-1600.avif 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/story.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Report",
+  "name": "Simple Car: an independent speculative automotive venture study",
+  "headline": "Simple Car — an independent study of a $19,000 electric microvan",
+  "description": "A speculative four-seat electric microvan for US cities, with an open financial model. The demand case is credible; at current costs the van cannot be built for $19,000.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "en",
+  "url": "https://corgi-verse.github.io/simple-car/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Hayden Lindley",
+    "jobTitle": "Independent market researcher — US urban mobility"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Corgi-Verse",
+    "url": "https://github.com/corgi-verse"
+  },
+  "about": [
+    "Electric microvan",
+    "US urban mobility",
+    "Automotive venture analysis"
+  ],
+  "keywords": "electric van, microvan, US market, venture study, product design"
+}</script>
+<script type="module" src="js/story.js"></script>
+</head>
+<body class="story">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="story-header" id="story-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="Simple Car home"><img src="brand/simple-car-wordmark.svg" alt="Simple Car" width="132" height="21"></a>
+    <nav class="story-nav" aria-label="Primary">
+      <a href="#autopsy" class="nav-optional">The maths</a>
+      <a href="#gates" class="nav-optional">Gates</a>
+      <a href="workshop.html">Workshop</a>
+      <a href="data/">Data</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1 · Cold open -->
+  <section class="beat beat-hero" id="top" aria-labelledby="hero-h">
+    <div class="hero-media">
+      <picture>
+        <source type="image/avif" srcset="img/hero/poster-1200.avif 1200w, img/hero/poster-1600.avif 1600w" sizes="100vw">
+        <source type="image/webp" srcset="img/hero/poster-1200.webp 1200w, img/hero/poster-1600.webp 1600w" sizes="100vw">
+        <img id="hero-poster" src="img/hero/poster-1200.webp" width="1600" height="1000" alt="The Simple Car concept van, a compact silver electric microvan with sliding doors and a tall glasshouse, standing on a dark reflective surface." fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero-3d" id="van-3d" role="group" aria-label="Interactive 3D view of the concept van. Drag, or use the camera controls, to orbit."></div>
+      <div class="hero-grade"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+    </div>
+    <div class="hero-copy wrap">
+      <p class="eyebrow light">Independent speculative study · 2026</p>
+      <h1 id="hero-h">A van for American cities.<br><span>The maths says not yet.</span></h1>
+      <p class="lede light">A four-seat electric microvan designed for US streets, and an open model of why it cannot be built for $19,000.</p>
+      <p class="hero-byline">Study and analysis: Hayden Lindley · Independent market researcher, US urban mobility</p>
+      <a class="scroll-cue" href="#wedge"><span>Read the study</span><span class="cue-line" aria-hidden="true"></span></a>
+    </div>
+    <p class="hero-hint">Concept model. Drag to orbit. Not a production vehicle.</p>
+  </section>
+
+  <!-- 2 · The wedge -->
+  <section class="beat beat-wedge" id="wedge" aria-labelledby="wedge-h">
+    <div class="wrap">
+      <header class="beat-head">
+        <p class="eyebrow">01 · The wedge</p>
+        <h2 id="wedge-h">The gap is real.<br>The economics are not.</h2>
+        <p>US cities lost the cheap compact van. What replaced it is bigger, dearer and financed for longer. The demand case is credible; the cost case is the problem. Six numbers set the scene — every one is sourced.</p>
+      </header>
+      <ol class="stat-list">
+        <li class="stat"><p class="stat-num num">$20,000</p><p class="stat-label">No new car in the US is sold below this. The cheapest new vehicles now start above $22,000.</p><p class="stat-src">Cars.com / Kelley Blue Book · <a class="src" href="workshop.html#src-S21">S21</a></p></li>
+<li class="stat"><p class="stat-num num">15%</p><p class="stat-label">of new US vehicle sales were under $30,000 in 2025, down from 40% in 2019.</p><p class="stat-src">Edmunds · <a class="src" href="workshop.html#src-S22">S22</a></p></li>
+<li class="stat"><p class="stat-num num">34,596</p><p class="stat-label">compact cargo vans sold in 2020 — the Transit Connect alone. The segment has had no US product since 2023.</p><p class="stat-src">Kelley Blue Book / Automotive Fleet · <a class="src" href="workshop.html#src-S39">S39</a></p></li>
+<li class="stat"><p class="stat-num num">$51,109</p><p class="stat-label">average new-vehicle transaction price in October 2026, a record.</p><p class="stat-src">Cox Automotive / Kelley Blue Book · <a class="src" href="workshop.html#src-S10">S10</a></p></li>
+<li class="stat"><p class="stat-num num">$28,995</p><p class="stat-label">the 2027 Chevrolet Bolt, including destination. It sets the realistic price ceiling.</p><p class="stat-src">General Motors · <a class="src" href="workshop.html#src-S20">S20</a></p></li>
+<li class="stat"><p class="stat-num num">≈ $7,000</p><p class="stat-label">the Wuling Zhiguang EV in China — before 100% Section 301 duty, Section 232 tariffs and the BIS connected-vehicle rule.</p><p class="stat-src">CarNewsChina · Great Lakes Customs Law / CargoTrans · U.S. Department of Commerce, Bureau of Industry and Security · <a class="src" href="workshop.html#src-S14">S14</a> <a class="src" href="workshop.html#src-S05">S05</a> <a class="src" href="workshop.html#src-S07">S07</a></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · You make it yours -->
+  <section class="beat beat-build" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <header class="beat-head">
+        <p class="eyebrow">02 · The build</p>
+        <h2 id="build-h">You make it yours.</h2>
+        <p class="lede">One fully equipped van. Color and interior cost nothing. The only priced choice is the battery. Move through the build; the counter is the model’s price, not an offer.</p>
+      </header>
+      <div class="build-grid">
+        <div class="build-stage">
+          <div class="stage-sticky">
+            <div class="story-van" id="story-van" aria-live="polite"><svg viewBox="0 0 800 420" role="img" aria-labelledby="vt vd" xmlns="http://www.w3.org/2000/svg">
+  <title id="vt">Simple Car Van side elevation in Porcelain</title>
+  <desc id="vd">Schematic side view in Porcelain. Visualization only, not engineering CAD.</desc>
+  <ellipse cx="400" cy="398" rx="390" ry="8" fill="#000" opacity="0.08"/>
+  <!-- body shell -->
+  <path d="M30 348 L26 232 Q26 196 62 190 L112 182 Q122 180 128 170 L178 72 Q188 50 214 50 L738 46 Q776 46 778 82 L782 344 Q782 360 766 360 L712 360 A66 66 0 0 0 584 360 L214 360 A66 66 0 0 0 86 360 L46 360 Q30 360 30 348 Z" fill="#E8E2D3" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/>
+  <!-- roof rails -->
+  <rect x="240" y="38" width="470" height="7" rx="3" fill="#2F3133"/>
+  <rect x="270" y="44" width="10" height="5" fill="#2F3133"/><rect x="680" y="44" width="10" height="5" fill="#2F3133"/>
+  <!-- glasshouse -->
+  <path d="M128 178 L182 70 Q186 62 196 62 L300 61 L300 180 Z" fill="#2A3138"/>
+  <path d="M312 61 L470 60 L470 180 L312 180 Z" fill="#2A3138"/>
+  <path d="M484 60 L652 59 L652 180 L484 180 Z" fill="#2A3138"/>
+  <path d="M664 59 L752 58 Q760 58 761 66 L763 180 L664 180 Z" fill="#2A3138"/>
+  <!-- reflections -->
+  <path d="M200 70 L232 70 L176 172 L150 172 Z" fill="#fff" opacity="0.08"/>
+  <path d="M520 66 L548 66 L506 176 L480 176 Z" fill="#fff" opacity="0.06"/>
+  <!-- door cut lines -->
+  <path d="M304 58 L306 352 M478 57 L480 352" stroke="rgba(0,0,0,.35)" stroke-width="1.5" fill="none"/>
+  <path d="M480 194 L700 194" stroke="rgba(0,0,0,.25)" stroke-width="3" fill="none"/>
+  <path d="M176 66 L172 180 Q170 260 182 352" stroke="rgba(0,0,0,.22)" stroke-width="1.5" fill="none"/>
+  <!-- handles -->
+  <rect x="270" y="200" width="24" height="7" rx="3" fill="#2F3133"/>
+  <rect x="444" y="200" width="24" height="7" rx="3" fill="#2F3133"/>
+  <!-- mirror -->
+  <path d="M150 162 L170 156 L176 176 L156 182 Z" fill="#2F3133"/>
+  <!-- lower cladding, arches, bumpers -->
+  <path d="M86 360 A66 66 0 0 1 214 360 L210 360 A62 62 0 0 0 90 360 Z" fill="#2F3133"/>
+  <path d="M584 360 A66 66 0 0 1 712 360 L708 360 A62 62 0 0 0 588 360 Z" fill="#2F3133"/>
+  <rect x="214" y="346" width="370" height="14" fill="#2F3133"/>
+  <path d="M26 312 L86 312 L86 360 L40 360 Q30 360 30 352 Z" fill="#2F3133"/>
+  <path d="M712 312 L780 312 L782 352 Q782 360 772 360 L712 360 Z" fill="#2F3133"/>
+  <!-- lamps -->
+  <rect x="27" y="200" width="34" height="30" rx="11" fill="#F6F6F2" stroke="#1B1B1B" stroke-width="5"/><rect x="36" y="208" width="16" height="14" rx="5" fill="#DADAD4"/>
+  <rect x="764" y="120" width="16" height="132" rx="6" fill="#C4271B"/>
+  <rect x="767" y="126" width="6" height="120" rx="3" fill="#F04A3A" opacity="0.7"/>
+  <g><circle cx="150" cy="334" r="58" fill="#1B1B1B"/><circle cx="150" cy="334" r="40" fill="#D8D7D2"/>
+    <circle cx="150" cy="334" r="40" fill="none" stroke="#B8B7B2" stroke-width="2"/><circle cx="150.0" cy="313.0" r="5" fill="#9A9A96"/><circle cx="170.0" cy="327.5" r="5" fill="#9A9A96"/><circle cx="162.3" cy="351.0" r="5" fill="#9A9A96"/><circle cx="137.7" cy="351.0" r="5" fill="#9A9A96"/><circle cx="130.0" cy="327.5" r="5" fill="#9A9A96"/><circle cx="150" cy="334" r="8" fill="#8E8E8A"/></g><g><circle cx="648" cy="334" r="58" fill="#1B1B1B"/><circle cx="648" cy="334" r="40" fill="#D8D7D2"/>
+    <circle cx="648" cy="334" r="40" fill="none" stroke="#B8B7B2" stroke-width="2"/><circle cx="648.0" cy="313.0" r="5" fill="#9A9A96"/><circle cx="668.0" cy="327.5" r="5" fill="#9A9A96"/><circle cx="660.3" cy="351.0" r="5" fill="#9A9A96"/><circle cx="635.7" cy="351.0" r="5" fill="#9A9A96"/><circle cx="628.0" cy="327.5" r="5" fill="#9A9A96"/><circle cx="648" cy="334" r="8" fill="#8E8E8A"/></g>
+  <!-- charge port -->
+  <rect x="98" y="270" width="18" height="14" rx="2" fill="none" stroke="rgba(0,0,0,.35)"/>
+  <text x="400" y="414" text-anchor="middle" font-size="11" fill="#6B6964">Standard Range · schematic, not to engineering scale</text>
+</svg></div>
+            <div class="stage-plan" id="story-plan"><svg viewBox="0 0 800 340" role="img" aria-labelledby="pt pd" xmlns="http://www.w3.org/2000/svg">
+  <title id="pt">Seating plan: 4 seats</title><desc id="pd">Target ≈ 25 cu ft behind row 2. Targets are not measured values.</desc>
+  <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#EAE4D7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#B5AE9E" stroke-width="3"/></pattern></defs>
+  <rect x="60" y="30" width="690" height="280" rx="70" fill="#FBFAF6" stroke="#141414" stroke-width="3"/>
+  <path d="M150 44 Q120 170 150 296" stroke="#2A3138" stroke-width="10" fill="none" opacity="0.8"/>
+  <rect x="610" y="64" width="90" height="216" fill="none" stroke="#DD5A2B" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="655" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#B5401B">Cargo</text>
+  <g><rect x="220" y="70" width="96" height="84" rx="14" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/><rect x="290" y="76" width="22" height="72" rx="8" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/></g><g><rect x="220" y="190" width="96" height="84" rx="14" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/><rect x="290" y="196" width="22" height="72" rx="8" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/></g><g><rect x="410" y="70" width="96" height="84" rx="14" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/><rect x="480" y="76" width="22" height="72" rx="8" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/></g><g><rect x="410" y="190" width="96" height="84" rx="14" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/><rect x="480" y="196" width="22" height="72" rx="8" fill="#B9B7B1" stroke="#1B1B1B" stroke-width="2"/></g>
+  <circle cx="190" cy="112" r="20" fill="none" stroke="#141414" stroke-width="5"/>
+  <text x="400" y="332" text-anchor="middle" font-size="12" fill="#6B6964">Target ≈ 25 cu ft behind row 2 · targets, to be measured to SAE J1100</text>
+</svg></div>
+            <div class="price-card">
+              <div class="price-top">
+                <span class="price-label" id="price-label">Modeled price</span>
+                <output class="price-value num" id="story-price" for="bat-sr bat-lr" data-sr-price="27995" data-lr-price="31995" data-sr-req="35378" data-lr-req="39378" data-asp="18995">$27,995</output>
+              </div>
+              <button type="button" class="price-toggle" id="price-toggle" aria-pressed="false">Show break-even</button>
+              <p class="price-note" id="story-price-note">At <b>$27,995</b> the venture loses money. Break-even is <b>$35,378</b> — <b>$16,383</b> above the top of the aspirational range.</p>
+              <p class="price-foot">Model output, base case, structure D, current tariffs. Not an offer. <a href="workshop.html#financial">Change the assumptions</a>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="build-steps">
+          <div class="step" data-step="colour">
+            <p class="step-no">01</p>
+            <h3>Colour &amp; interior</h3>
+            <fieldset class="swatches-set">
+              <legend class="sr-only">Exterior colour</legend>
+              <span class="swatch"><input type="radio" name="ext" id="ext-porcelain" value="porcelain" checked><label for="ext-porcelain" style="--sw:#E8E2D3">Porcelain</label></span>
+<span class="swatch"><input type="radio" name="ext" id="ext-sage" value="sage"><label for="ext-sage" style="--sw:#A7B596">Sage</label></span>
+<span class="swatch"><input type="radio" name="ext" id="ext-bluefog" value="bluefog"><label for="ext-bluefog" style="--sw:#7F9AAE">Bluefog</label></span>
+<span class="swatch"><input type="radio" name="ext" id="ext-graphite" value="graphite"><label for="ext-graphite" style="--sw:#4B4E51">Graphite</label></span>
+<span class="swatch"><input type="radio" name="ext" id="ext-terracotta" value="terracotta"><label for="ext-terracotta" style="--sw:#DD5A2B">Terracotta</label></span>
+            </fieldset>
+            <fieldset class="swatches-set">
+              <legend class="sr-only">Interior material</legend>
+              <span class="swatch"><input type="radio" name="int" id="int-lightgray" value="lightgray" checked><label for="int-lightgray" style="--sw:#B9B7B1">Light Gray</label></span>
+<span class="swatch"><input type="radio" name="int" id="int-charcoal" value="charcoal"><label for="int-charcoal" style="--sw:#57585A">Charcoal</label></span>
+<span class="swatch"><input type="radio" name="int" id="int-sand" value="sand"><label for="int-sand" style="--sw:#C9B08A">Sand</label></span>
+<span class="swatch"><input type="radio" name="int" id="int-allweather" value="allweather"><label for="int-allweather" style="--sw:#3B3F42">All-Weather</label></span>
+            </fieldset>
+            <p class="step-note">No charge. 5 exterior colours, 4 washable interior materials.</p>
+          </div>
+          <div class="step" data-step="seats">
+            <p class="step-no">02</p>
+            <h3>Seats &amp; cargo</h3>
+            <fieldset class="seg-set">
+              <legend class="sr-only">Seating and cargo layout</legend>
+              <input type="radio" name="layout" id="lay-four" value="four" checked><label for="lay-four">4 seats</label>
+              <input type="radio" name="layout" id="lay-two" value="twoCargo"><label for="lay-two">2 + cargo</label>
+              <input type="radio" name="layout" id="lay-flat" value="flat"><label for="lay-flat">Flat load</label>
+            </fieldset>
+            <p class="step-note" id="layout-note">4 seats: Target ≈ 25 cu ft behind row 2.</p>
+          </div>
+          <div class="step" data-step="battery">
+            <p class="step-no">03</p>
+            <h3>Battery</h3>
+            <fieldset class="seg-set">
+              <legend class="sr-only">Battery size</legend>
+              <input type="radio" name="battery" id="bat-sr" value="sr" checked><label for="bat-sr">Standard · 37 kWh</label>
+              <input type="radio" name="battery" id="bat-lr" value="lr"><label for="bat-lr">Long Range · 52 kWh</label>
+            </fieldset>
+            <p class="step-note">The only priced choice. Standard Range 37 kWh, about 135 miles; Long Range 52 kWh, about 190 miles. Both are engineering estimates, not EPA-tested.</p>
+          </div>
+          <div class="step" data-step="wrap">
+            <p class="step-no">04</p>
+            <h3>Owner wrap</h3>
+            <fieldset class="seg-set">
+              <legend class="sr-only">Owner-applied graphics</legend>
+              <input type="radio" name="wrap" id="wrap-none" value="none" checked><label for="wrap-none">None</label>
+              <input type="radio" name="wrap" id="wrap-cobalt" value="cobalt"><label for="wrap-cobalt">Cobalt band</label>
+              <input type="radio" name="wrap" id="wrap-terra" value="terra"><label for="wrap-terra">Terracotta band</label>
+            </fieldset>
+            <p class="step-note">Owner-applied, not part of the vehicle programme. The study prices the van, not the graphics; the model shows no price change. <span class="wrap-preview" id="wrap-preview" aria-hidden="true"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · The autopsy -->
+  <section class="beat beat-autopsy" id="autopsy" aria-labelledby="autopsy-h">
+    <div class="wrap">
+      <header class="beat-head">
+        <p class="eyebrow">03 · The autopsy</p>
+        <h2 id="autopsy-h">From $18,995 to $35,378.</h2>
+        <p>The aspiration is the top of the range, not the base. At break-even, each vehicle must recover its materials, its conversion, its selling costs and its share of fixed cost. Drag the battery and tariff levers; the bridge is recomputed by the same engine as the workbook.</p>
+      </header>
+
+      <div class="autopsy-grid">
+        <div class="wf-panel">
+          <div class="wf-head">
+            <div>
+              <p class="wf-kicker">Break-even build, Standard Range</p>
+              <p class="wf-req">Required MSRP <output class="num" id="wf-req">$35,378</output></p>
+            </div>
+            <div class="wf-gap-box">
+              <p class="wf-kicker">Gap to aspiration</p>
+              <p class="wf-gap num" id="wf-gap">$16,383</p>
+            </div>
+          </div>
+          <div class="wf-scroll" tabindex="0" role="group" aria-label="Cost bridge chart. Focus and use the arrow keys to scroll if it is wider than the screen.">
+            <div class="wf-plot" id="wf-plot" role="img" aria-label="Cost bridge from $18,995 aspiration to $35,378 break-even: Materials adds $5,866; Battery adds $2,299; Duties adds $411; Conversion & logistics adds $1,523; Selling & service adds $1,176; Fixed cost share adds $6,709; long-range mix reduces $1,600; required $35,378.">
+              <div class="wf-bar is-base" style="--b:0.000%;--h:53.692%"><span class="bar-fill"></span><span class="bar-val">$18,995</span><span class="bar-label">Aspiration</span></div><div class="wf-bar " style="--b:53.692%;--h:16.580%"><span class="bar-fill"></span><span class="bar-val">$5.9k</span><span class="bar-label">Materials</span></div><div class="wf-bar " style="--b:70.272%;--h:6.498%"><span class="bar-fill"></span><span class="bar-val">$2.3k</span><span class="bar-label">Battery</span></div><div class="wf-bar " style="--b:76.770%;--h:1.161%"><span class="bar-fill"></span><span class="bar-val">$411</span><span class="bar-label">Duties</span></div><div class="wf-bar " style="--b:77.930%;--h:4.304%"><span class="bar-fill"></span><span class="bar-val">$1.5k</span><span class="bar-label">Conversion &amp; logistics</span></div><div class="wf-bar " style="--b:82.234%;--h:3.323%"><span class="bar-fill"></span><span class="bar-val">$1.2k</span><span class="bar-label">Selling &amp; service</span></div><div class="wf-bar " style="--b:85.558%;--h:18.965%"><span class="bar-fill"></span><span class="bar-val">$6.7k</span><span class="bar-label">Fixed cost share</span></div><div class="wf-bar is-credit" style="--b:100.000%;--h:4.523%"><span class="bar-fill"></span><span class="bar-val">−$1.6k</span><span class="bar-label">LR mix</span></div><div class="wf-bar is-end" style="--b:0.000%;--h:100.000%"><span class="bar-fill"></span><span class="bar-val">$35,378</span><span class="bar-label">Required</span></div>
+            </div>
+          </div>
+          <p class="wf-caption">Bars allocate the gap across cost drivers in proportion to each driver’s share of the break-even price; the total is exact. The starting bar is the top of the stated aspiration ($14,995–$18,995).</p>
+
+          <form class="levers" id="levers" onsubmit="return false">
+            <div class="lever">
+              <label for="lever-battery">Battery pack price <output class="num" id="lever-battery-out">100%</output></label>
+              <input type="range" id="lever-battery" min="75" max="125" step="1" value="100" aria-describedby="lever-battery-help">
+              <p class="lever-help" id="lever-battery-help">Multiplier on the model’s landed $/kWh. 100% is the base case.</p>
+            </div>
+            <div class="lever">
+              <label for="lever-tariff">Tariff scenario</label>
+              <select id="lever-tariff">
+                <option value="base">Current (Dec 2026)</option>
+                <option value="low">Negotiated relief</option>
+                <option value="high">Escalation</option>
+              </select>
+              <p class="lever-help">The same three tariff scenarios as the workshop and workbook.</p>
+            </div>
+            <button type="button" class="reset-link" id="lever-reset">Reset to base case</button>
+          </form>
+
+          <div class="callout">
+            <p class="callout-num">90 of 90</p>
+            <p>combinations of structure, case, tariff and channel lose money before fixed cost at $18,995. The lowest variable-cost floor is $19,045. <span class="src-note">Computed over 5 structures × 3 cases × 3 tariff scenarios × 2 channels; see <a href="workshop.html#financial">the workshop</a>.</span></p>
+          </div>
+        </div>
+
+        <div class="wf-data">
+          <h3>The numbers</h3>
+          <table class="wf-table" id="wf-table">
+            <caption>Gap allocated to cost drivers, base case, Standard Range</caption>
+            <thead><tr><th scope="col">Driver</th><th scope="col">Model value</th><th scope="col">Allocated gap</th></tr></thead>
+            <tbody><tr><th scope="row">Materials</th><td>$11,520</td><td class="num">$5,866</td></tr><tr><th scope="row">Battery</th><td>$4,515</td><td class="num">$2,299</td></tr><tr><th scope="row">Duties</th><td>$806</td><td class="num">$411</td></tr><tr><th scope="row">Conversion &amp; logistics</th><td>$2,991</td><td class="num">$1,523</td></tr><tr><th scope="row">Selling &amp; service</th><td>$2,309</td><td class="num">$1,176</td></tr><tr><th scope="row">Fixed cost share</th><td>$13,177</td><td class="num">$6,709</td></tr><tr><th scope="row">Long Range mix</th><td>−$1,600</td><td class="num">−$1,600</td></tr></tbody>
+            <tfoot>
+              <tr><th scope="row">Aspiration</th><td></td><td class="num">$18,995</td></tr>
+              <tr><th scope="row">Break-even MSRP</th><td></td><td class="num" data-wf="req">$35,378</td></tr>
+            </tfoot>
+          </table>
+          <details class="wf-details">
+            <summary>What is counted, and what is not</summary>
+            <p>Materials are the non-battery bill of materials. Battery is the landed pack cost at the modelled mix. Duties are component and finished-vehicle duties. Conversion and logistics covers assembly, inbound freight, royalty and scrap. Selling and service covers direct or dealer channel cost, outbound delivery, marketing and insurance per unit. Fixed cost is the steady-state fixed cost less parts profit, divided by steady-state units.</p>
+            <p>These are engineering estimates and public benchmarks, not supplier quotes. Every input is classified in the <a href="data/">data dictionary</a>. The model is the same one used by the <a href="workshop.html#financial">workshop</a> and the Excel workbook.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · The gates -->
+  <section class="beat beat-gates" id="gates" aria-labelledby="gates-h">
+    <div class="wrap">
+      <header class="beat-head gates-head">
+        <div>
+          <p class="eyebrow">04 · The gates</p>
+          <h2 id="gates-h">Eight gates. No blank cheque.</h2>
+          <p>Capital is released one gate at a time, against measurable evidence. These are the stops in the study’s roadmap; the dollars are indicative for structure D in the base case, not a budget.</p>
+        </div>
+        <div class="gate-nav" role="group" aria-label="Scroll the roadmap">
+          <button type="button" id="gates-prev" aria-label="Previous gates">←</button>
+          <button type="button" id="gates-next" aria-label="Next gates">→</button>
+        </div>
+      </header>
+      <div class="gates-scroll" id="gates-scroll" tabindex="0" aria-label="Roadmap stage gates, horizontally scrollable">
+        <article class="gate"><p class="gate-id">G0</p><h3>Concept and feasibility</h3><p class="gate-when">2027 Q1–Q2</p><p class="gate-spend num">&lt; $3m</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> ≥ 30% of qualified metro respondents state purchase intent at the model&#39;s required MSRP in a price-ladder test (n ≥ 2,000); Written fleet letters of intent for ≥ 3,000 units/yr (non-binding); Counsel confirms no BIS or tariff barrier for the proposed sourcing</p><p><b>Stop:</b> Required MSRP above validated willingness-to-pay by &gt; 10%, or no partner willing to discuss structure C.</p></details></article>
+<article class="gate"><p class="gate-id">G1</p><h3>Requirements definition</h3><p class="gate-when">2027 Q3–Q4</p><p class="gate-spend num">$10–20m</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> Target cost within 5% of the cost needed for the validated price; CAE shows a feasible path to FMVSS 208/214/216a with mass ≤ budget</p><p><b>Stop:</b> Target cost gap &gt; 10% with no credible reduction plan.</p></details></article>
+<article class="gate"><p class="gate-id">G2</p><h3>Architecture and design development</h3><p class="gate-when">2028</p><p class="gate-spend num">$80–150m</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> Binding quotes cover ≥ 80% of BOM value within target; Funding secured through G4</p><p><b>Stop:</b> Quoted BOM &gt; target by &gt; 7%, or funding not secured.</p></details></article>
+<article class="gate"><p class="gate-id">G3</p><h3>Engineering validation prototypes (EVT)</h3><p class="gate-when">2029</p><p class="gate-spend num">$120–200m</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> Development crash results meet FMVSS with margin; Consumption ≤ 260 Wh/mi label-equivalent</p><p><b>Stop:</b> Structural redesign needed that breaks cost or timing.</p></details></article>
+<article class="gate"><p class="gate-id">G4</p><h3>Design validation (DVT) and tooling release</h3><p class="gate-when">2029 Q3–2030 Q2</p><p class="gate-spend num">Tooling $170m + facility $400m</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> All DVT test plans passed; Signed demand ≥ 60% of year-1 volume (fleet + reservations with deposits)</p><p><b>Stop:</b> Signed demand below threshold → do not release tooling.</p></details></article>
+<article class="gate"><p class="gate-id">G5</p><h3>Production validation (PVT) and certification</h3><p class="gate-when">2030 Q3–Q4</p><p class="gate-spend num">Included above</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> PPAP approved for 100% of parts; First-pass yield ≥ 90%</p><p><b>Stop:</b> Compliance failure without fix inside 2 quarters.</p></details></article>
+<article class="gate"><p class="gate-id">G6</p><h3>Start of production and service readiness</h3><p class="gate-when">2031 Q1</p><p class="gate-spend num">Working capital</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> Ramp ≥ 40% of steady rate in year 1; Parts availability ≥ 95% next-day in served metros</p><p><b>Stop:</b> —</p></details></article>
+<article class="gate"><p class="gate-id">G7</p><h3>Post-launch monitoring</h3><p class="gate-when">2031 onward</p><p class="gate-spend num">Sustaining</p><details><summary>Criteria &amp; stop</summary><p><b>Pass:</b> Warranty cost ≤ 3% of revenue; Steady-state EBIT ≥ 0 by year 3</p><p><b>Stop:</b> Two consecutive years of negative contribution → wind down with service continuity plan.</p></details></article>
+      </div>
+      <p class="gates-note">SOP 2031 Q1 for structure D, base case. Tap a gate for its acceptance criteria and stop rule. Source: <a href="workshop.html#roadmap">roadmap data</a>.</p>
+    </div>
+  </section>
+
+  <!-- 6 · What we'd need -->
+  <section class="beat beat-ask" id="ask" aria-labelledby="ask-h">
+    <div class="wrap">
+      <header class="beat-head">
+        <p class="eyebrow">05 · What we’d need</p>
+        <h2 id="ask-h">A partner, a gate, and a lawyer.</h2>
+        <p class="lede">The only structure that gets near the market estimate is joint development with an established automaker. It is also the one the study cannot will into existence. No manufacturer has been contacted.</p>
+      </header>
+      <div class="ask-grid">
+        <article class="ask-card">
+          <p class="ask-no">01</p>
+          <h3>Joint development</h3>
+          <p>A partner contributes components, purchasing power and a plant slot. Break-even falls to <b class="num">$28,943</b> at about <b class="num">21,195</b> units a year, on <b class="num">$691M</b> of equity. Brand control is diluted; that is the trade.</p>
+          <p class="small muted">Structure C, base case. <a href="workshop.html#structures">Compare the five structures</a>.</p>
+        </article>
+        <article class="ask-card">
+          <p class="ask-no">02</p>
+          <h3>Gate 0, &lt; $3m</h3>
+          <p>The 2027 Q1–Q2 window. A fielded price-ladder and conjoint study (n ≥ 2,000), fleet letters of intent for at least 3,000 units a year, trademark clearance, and a regulatory and trade counsel opinion. Kill criteria written first.</p>
+          <p class="small muted">Gate 0, <a href="workshop.html#roadmap">roadmap</a>.</p>
+        </article>
+        <article class="ask-card">
+          <p class="ask-no">03</p>
+          <h3>A counsel opinion</h3>
+          <p>Two questions decide the sourcing route: does licensing mechanical IP from a China-linked entity, with a non-Chinese vehicle software stack, satisfy the BIS connected-vehicle rule; and what is the landed duty on LFP cells from each candidate country.</p>
+          <p class="small muted">Open questions, <a href="workshop.html#regulatory">regulatory</a>.</p>
+        </article>
+      </div>
+      <p class="ask-stop"><b>Stop if</b> validated willingness-to-pay is more than 10% below the required price, if no established automaker will discuss joint development, or if counsel finds an unresolvable BIS or tariff barrier.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Close -->
+  <section class="beat beat-close" id="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <header class="beat-head">
+        <p class="eyebrow">06 · The study</p>
+        <h2 id="close-h">An argument, with its workings shown.</h2>
+        <p class="lede">The verdict is not a launch plan: do not fund a vehicle programme. Fund a small validation phase only if a partner and the evidence justify it. The model, inputs, sources and limits are open so the argument can be checked, reused and attacked.</p>
+      </header>
+
+      <div class="cta-row">
+        <a class="cta primary" href="downloads/simple-car-study.md" download>Download the study <span aria-hidden="true">↓</span></a>
+        <a class="cta" href="workshop.html">Open the workshop &amp; model</a>
+        <a class="cta" href="mailto:&#104;&#108;&#105;&#110;&#100;&#108;&#101;&#121;&#64;&#111;&#117;&#116;&#108;&#111;&#111;&#107;&#46;&#99;&#111;&#109;?subject=simple-car%20study%20%E2%80%94%20interest">Register interest</a>
+      </div>
+      <p class="cta-note">Register interest opens a pre-addressed email draft. No form backend, no tracking.</p>
+
+      <div class="close-grid">
+        <div class="cite-block" id="cite">
+          <h3>Cite this study</h3>
+          <p>Lindley, Hayden (2026). <i>Simple Car: an independent speculative automotive venture study</i> (Version 1.0.0). Corgi-Verse. <a href="https://corgi-verse.github.io/simple-car/">https://corgi-verse.github.io/simple-car/</a>. Licensed CC BY 4.0.</p>
+          <details>
+            <summary>BibTeX</summary>
+            <pre>@misc{lindley2026simplecar,
+  author       = {Lindley, Hayden},
+  title        = {Simple Car: an independent speculative automotive venture study},
+  year         = {2026},
+  version      = {1.0.0},
+  publisher    = {Corgi-Verse},
+  howpublished = {\url{ https://corgi-verse.github.io/simple-car/ }},
+  note         = {AI-assisted research and build. Licensed CC BY 4.0.}
+}</pre>
+          </details>
+          <details>
+            <summary>Cite the model or workbook</summary>
+            <p>Lindley, Hayden (2026). <i>Simple Car financial model</i> (Version 1.0.0, model inputs dated 2026-12-02). https://corgi-verse.github.io/simple-car/data/. Engine: <code>site/js/model.js</code>; inputs: <code>site/data/model-inputs.json</code>; workbook: <code>simple-car-financial-model.xlsx</code>.</p>
+          </details>
+          <p class="small muted">No DOI. Version 1.0.0; model inputs dated 2026-12-02; product requirements marked v0.1.</p>
+        </div>
+        <div class="reuse-block">
+          <h3>Reuse, and its limits</h3>
+          <p>The JSON inputs, CSV exports, workbook and engine are published for reuse. They are <b>modelled assumptions and scenario outputs</b>, not measurements, quotations or forecasts.</p>
+          <ul>
+            <li>No supplier quotation exists; costs are public benchmarks and engineering estimates.</li>
+            <li>Demand and share are desk-research hypotheses; no survey was fielded.</li>
+            <li>Mass, range and crash performance are targets; no CAD, CAE or test.</li>
+            <li>Scenario B is a hypothetical vehicle class; it does not exist in US law.</li>
+          </ul>
+          <p><a href="data/">Data dictionary and downloads</a> · <a href="licensing/">Licensing and provenance</a> · <a href="study/">All reports</a></p>
+        </div>
+      </div>
+
+      <footer class="story-footer">
+        <div>
+          <p><b>Simple Car</b> is an independent, speculative study. It is not a company, a product, an offer or an investment solicitation. No manufacturer, supplier or licensor has been contacted.</p>
+          <p>Study and analysis: Hayden Lindley, independent market researcher — US urban mobility. Concept and commissioning design: Hayden Lindley. AI-assisted research and build. Reference imagery is excluded from the CC BY licence; see <a href="licensing/">licensing</a>.</p>
+        </div>
+        <div class="footer-links">
+          <a href="workshop.html">Workshop</a>
+          <a href="presentation.html">Presentation</a>
+          <a href="study/">Study</a>
+          <a href="data/">Data</a>
+          <a href="licensing/">Licensing</a>
+          <a href="https://github.com/corgi-verse/simple-car" rel="noopener">GitHub</a>
+        </div>
+        <p class="colophon">As of 2 December 2026. 44 dated sources. Every figure in this page is generated from <code>site/js/model.js</code> or quoted with a source.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

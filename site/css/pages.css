@@ -1,0 +1,47 @@
+/* Secondary pages: study index, data, licensing. Shared tokens from site.css. */
+.page { padding-bottom: 40px; }
+.page-head { padding: clamp(40px, 7vw, 84px) 0 clamp(24px, 4vw, 40px); border-bottom: 1px solid var(--rule); }
+.page-head h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 22ch; }
+.page-head .lede { font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: var(--ink-2); max-width: 68ch; }
+.page-head .meta { font-size: var(--step--1); color: var(--ink-3); }
+.page > section { padding: clamp(32px, 5vw, 56px) 0; border-bottom: 1px solid var(--rule); }
+.page > section:last-child { border-bottom: 0; }
+.page h2 { font-size: var(--step-2); margin-bottom: .6em; }
+.page h3 { margin-top: 1.6em; }
+.page p, .page li { max-width: 74ch; }
+.page .small { font-size: var(--step--1); }
+.page code { font-family: var(--mono); font-size: .86em; background: var(--paper-2); padding: 1px 4px; }
+.page pre { background: var(--paper-2); border: 1px solid var(--rule); padding: 14px; overflow-x: auto; font-size: .78rem; }
+
+.report-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.report-row { border-top: 1px solid var(--rule); padding: 14px 0; display: flex; flex-direction: column; gap: 3px; }
+.report-row a { text-decoration: none; font-weight: 700; }
+.report-row a:hover .report-title { text-decoration: underline; }
+.report-desc { font-size: var(--step--1); color: var(--ink-2); }
+@media (max-width: 720px) { .report-list { grid-template-columns: 1fr; } }
+
+.download-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; }
+.download-list li { border-top: 1px solid var(--rule); padding: 12px 0; display: grid; gap: 2px; }
+.download-list a { font-weight: 700; }
+.download-list span { font-size: var(--step--1); color: var(--ink-2); }
+@media (max-width: 720px) { .download-list { grid-template-columns: 1fr; } }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.data-table th[scope="row"] { font-weight: 700; }
+.data-table .num { text-align: right; white-space: nowrap; }
+.data-table thead th { border-bottom: 1px solid var(--ink); }
+.table-scroll { overflow-x: auto; }
+
+.cite-box { border: 1px solid var(--ink); padding: 18px 20px; max-width: 76ch; }
+.cite-box p:last-child { margin-bottom: 0; }
+
+.license-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.license-card { background: var(--paper); padding: 18px 20px; }
+.license-card h3 { margin: 0 0 6px; font-size: var(--step-1); }
+.license-card p { font-size: var(--step--1); margin: 0; }
+@media (max-width: 800px) { .license-summary { grid-template-columns: 1fr; } }
+
+.callout-line { border-left: 4px solid var(--accent); padding: 6px 0 6px 16px; max-width: 78ch; }
+.page-footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; font-size: var(--step--1); }
+.page-footer .links { display: flex; flex-wrap: wrap; gap: 10px 18px; }

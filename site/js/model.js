@@ -303,3 +303,33 @@ export function compareStructures(inputs, opts = {}) {
     return { id: st.id, name: st.name, ...m.metrics, sop: m.metrics.sopLabel, steadyUnits: m.r.steadyUnits, unitVarMfg: m.r.unitVarMfg, capex: st.tooling + st.facility, devTotal: m.r.devTotal };
   });
 }
+
+/** Break the steady-state required MSRP into per-unit cost components.
+ * Used by the story's cost bridge. The allocated gap sums exactly to
+ * requiredMsrpStd − aspirational_high; the long-range price premium is a credit.
+ */
+export function costBridge(inputs, opts = {}) {
+  const m = runModel(inputs, opts);
+  const r = m.r, s = m.metrics.steady;
+  const G = 1 / (r.netFactor * (1 - r.wRate));
+  const fixedPerUnit = (s.fixed - s.partsProfit) / s.units;
+  const components = [
+    ['materials', 'Materials', 'Non-battery bill of materials', r.bomNB],
+    ['battery', 'Battery', 'Landed pack at modelled mix', r.batteryAvg],
+    ['duties', 'Duties', 'Component and finished-vehicle duties', r.dutyComponents + r.vehicleDuty],
+    ['conversion', 'Conversion & logistics', 'Assembly, inbound freight, royalty, scrap', r.st.conversion + r.S.logistics_inbound + r.st.royalty + r.scrap],
+    ['selling', 'Selling & service', 'Channel, outbound, marketing, insurance', r.channelVarUnit + r.otherVarUnit],
+    ['fixed', 'Fixed cost share', 'Steady-state fixed cost less parts profit', fixedPerUnit],
+  ].map(([id, label, detail, value]) => ({ id, label, detail, value, grossed: value * G, alloc: 0 }));
+  const reqBlend = components.reduce((a, c) => a + c.grossed, 0);
+  const lrCredit = r.S.lr_mix * r.S.lr_premium;
+  const aspiration = r.S.aspirational_high;
+  const gapPre = reqBlend - aspiration;
+  for (const c of components) c.alloc = gapPre * (c.grossed / reqBlend);
+  const req = s.requiredMsrpStd;
+  return {
+    aspiration, req, reqBlend, lrCredit, gapPre, gap: req - aspiration,
+    floor: s.floorMsrpStd, units: s.units, components,
+    allocated: components.reduce((a, c) => a + c.alloc, 0) - lrCredit,
+  };
+}

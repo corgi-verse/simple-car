@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="author" content="{{author}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Car">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image_abs}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta_title}}">
+<meta name="twitter:description" content="{{meta_description}}">
+<meta name="twitter:image" content="{{og_image_abs}}">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="132" height="21"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="../">Story</a>
+      <a href="../workshop.html">Workshop</a>
+      <a href="../study/">Study</a>
+      <a href="../data/" aria-current="page">Data</a>
+      <a href="../licensing/">Licensing</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Data · model · downloads</p>
+    <h1>The model, open.</h1>
+    <p class="lede">The inputs, scenarios and exports behind the study. The JSON files are the source of truth; every CSV is generated from <code>site/js/model.js</code> on build, so the downloads cannot drift from the pages.</p>
+    <p class="meta">Version {{version}} · model inputs dated {{asof}} · USD nominal, no inflation indexing</p>
+  </header>
+
+  <section aria-labelledby="csv-h">
+    <h2 id="csv-h">Deterministic CSV exports</h2>
+    <p>{{csv_count}} files, regenerated on every build. Currency is US dollars rounded to cents; volumes are vehicles per year; energy is kWh; distance is miles. Blank cells mean the value is not applicable.</p>
+    <ul class="download-list">{{csv_list}}</ul>
+  </section>
+
+  <section aria-labelledby="json-h">
+    <h2 id="json-h">Raw JSON</h2>
+    <p>These are the files the engine, the workbook builder and the site read. Do not edit an export and expect the model to follow it; edit the input and rebuild.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">File</th><th scope="col">Group</th><th scope="col">Contents</th></tr></thead>
+      <tbody>{{json_list}}</tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="scen-h">
+    <h2 id="scen-h">Scenario outputs</h2>
+    <p>The {{scenario_count}} rows below mirror <code>scenarios.csv</code>: all {{n_struct}} structures in the base case, the {{n_cases}} cases for structure D, and the {{n_tariffs}} tariff paths for structure D. All use existing US law (Scenario A), direct sales, and no terminal value.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Scenario</th><th scope="col">Structure</th><th scope="col">Case</th><th scope="col">Tariff</th><th scope="col" class="num">Required MSRP</th><th scope="col" class="num">Variable floor</th><th scope="col" class="num">Equity</th><th scope="col" class="num">NPV</th></tr></thead>
+      <tbody>{{scenario_table}}</tbody>
+    </table></div>
+    <p class="small muted">Required MSRP is the Standard Range price that produces zero steady-state EBIT. The variable floor is the price that covers variable cost only. NPV is at a {{discount}} venture-risk discount rate, without terminal value.</p>
+  </section>
+
+  <section aria-labelledby="bridge-h">
+    <h2 id="bridge-h">Cost bridge, base case</h2>
+    <p>This is the arithmetic behind the story’s waterfall: {{req}} required, against a top aspiration of {{asp}}, a gap of {{gap}}. Each component is shown per vehicle, grossed for channel and warranty, and then allocated the gap in proportion to its share. The sum is exact.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Component</th><th scope="col">What it covers</th><th scope="col" class="num">Per vehicle</th><th scope="col" class="num">Grossed</th><th scope="col" class="num">Gap allocated</th></tr></thead>
+      <tbody>{{bridge_table}}</tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="dict-h">
+    <h2 id="dict-h">Data dictionary and units</h2>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th scope="col">Group</th><th scope="col">Fields</th><th scope="col">Units / values</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">meta</th><td><code>version</code>, <code>asOf</code>, <code>startYear</code>, <code>quarters</code></td><td>semantic version; ISO date; calendar year; count ({{quarters}})</td></tr>
+        <tr><th scope="row">scalars</th><td><code>id</code>, <code>group</code>, <code>label</code>, <code>value</code>, <code>unit</code>, <code>class</code>, <code>confidence</code>, <code>sources</code>, <code>note</code></td><td>unit is one of units/yr, share, $, $/unit, $/kWh, $/qtr, $/yr, quarters, days, Wh/mi, share/yr</td></tr>
+        <tr><th scope="row">bom</th><td><code>category</code>, <code>cost</code>, <code>supplier</code>, <code>basis</code>, <code>connected</code></td><td>USD per vehicle; <code>connected</code> marks VCS/ADS scope</td></tr>
+        <tr><th scope="row">structures</th><td><code>dev</code>, <code>proto</code>, <code>cert</code>, <code>tooling</code>, <code>facility</code>, <code>conversion</code>, <code>fixedMfgY</code>, <code>bomFactor</code>, <code>importShare</code>, <code>dutyRate</code>, <code>vehicleDuty</code>, <code>royalty</code>, <code>capacity</code></td><td>USD; USD per unit; USD per year; multipliers; shares; duty rates; units per year</td></tr>
+        <tr><th scope="row">cases</th><td><code>volume</code>, <code>price</code>, <code>battery</code>, <code>bom</code>, <code>warranty</code>, <code>devOverrun</code>, <code>delayQ</code>, <code>tariff</code></td><td>multipliers; warranty share of revenue; overrun share; quarters of delay; tariff scenario id</td></tr>
+        <tr><th scope="row">tariffScenarios</th><td><code>dutyMult</code>, <code>batteryMult</code></td><td>multipliers on modelled duty and landed pack cost</td></tr>
+        <tr><th scope="row">regScenarios</th><td><code>bomDelta</code>, <code>kwhStd</code>, <code>kwhLr</code>, <code>certFactor</code>, <code>samFactor</code>, <code>delayQ</code></td><td>USD per vehicle; kWh; multipliers; quarters</td></tr>
+        <tr><th scope="row">outputs</th><td><code>requiredMsrpStd</code>, <code>targetMsrpStd</code>, <code>floorMsrpStd</code>, <code>breakEvenVolume</code>, <code>totalEquity</code>, <code>npv</code>, <code>irrAnnual</code></td><td>USD; USD per vehicle; units per year; USD; USD; annual rate or n/a</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Evidence classes: verified, corporate, secondary, source-estimate, engineering, creative, hypothetical, unresolved. Each is defined in <code>sources.json</code> and <code>model-inputs.json</code>.</p>
+  </section>
+
+  <section id="cite" aria-labelledby="cite-h">
+    <h2 id="cite-h">Cite the model or workbook</h2>
+    <div class="cite-box">
+      <p>Lindley, Hayden (2026). <i>Simple Car financial model</i> (Version {{version}}, model inputs dated {{asof}}). https://corgi-verse.github.io/simple-car/data/. Engine: <code>site/js/model.js</code>; inputs: <code>site/data/model-inputs.json</code>; workbook: <code>simple-car-financial-model.xlsx</code>.</p>
+      <p class="small muted">Licensed CC BY 4.0. The code is MIT. No DOI is claimed.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-h">
+    <h2 id="limits-h">Reuse and limitations</h2>
+    <ul>
+      <li>These are modelled assumptions and scenario outputs, not measurements, quotations or forecasts.</li>
+      <li>No supplier quotation exists; costs are public benchmarks and engineering estimates.</li>
+      <li>Demand and share are desk-research hypotheses; no survey was fielded.</li>
+      <li>Mass, range and crash performance are targets; no CAD, CAE or test.</li>
+      <li>Scenario B is hypothetical; it does not exist in US law.</li>
+      <li>The model is deterministic and single-currency. It has no inflation, taxes beyond a flat rate, or country-level VAT.</li>
+    </ul>
+    <p>Full terms: <a href="../licensing/">licensing and provenance</a>. No personal contact details are stored in any dataset or export; the only contact route is the mail link on the <a href="../#close">study home page</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap page-footer">
+  <p style="margin:0"><b>Simple Car</b> · data and model · Version {{version}} · as of {{asof_long}}.</p>
+  <div class="links">
+    <a href="../">Story</a>
+    <a href="../workshop.html">Workshop</a>
+    <a href="../study/">Study</a>
+    <a href="../licensing/">Licensing</a>
+    <a href="https://github.com/corgi-verse/simple-car" rel="noopener">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
