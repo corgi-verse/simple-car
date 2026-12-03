@@ -1,41 +1,79 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Technical documentation and acceptance checks — Simple Car</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css">
+<title>Technical documentation and acceptance checks — Simple Car</title>
+<meta name="description" content="">
+<meta name="author" content="Hayden Lindley">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://corgi-verse.github.io/simple-car/reports/12-technical-documentation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simple Car">
+<meta property="og:title" content="Technical documentation and acceptance checks — Simple Car">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://corgi-verse.github.io/simple-car/reports/12-technical-documentation.html">
+<meta property="og:image" content="https://corgi-verse.github.io/simple-car/img/og/report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Technical documentation and acceptance checks — Simple Car">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://corgi-verse.github.io/simple-car/img/og/report.png">
+<meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Report","@id":"https://corgi-verse.github.io/simple-car/reports/12-technical-documentation.html","url":"https://corgi-verse.github.io/simple-car/reports/12-technical-documentation.html","name":"Technical documentation and acceptance checks — Simple Car","headline":"Technical documentation and acceptance checks","description":"","datePublished":"2026-12-02","version":"1.0.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Person","name":"Hayden Lindley","jobTitle":"Independent market researcher — US urban mobility"},"publisher":{"@type":"Organization","name":"Corgi-Verse"},"isPartOf":{"@id":"https://corgi-verse.github.io/simple-car/#study"}}</script>
 <style>.doc{max-width:880px;padding:40px 0 80px} .doc h1{font-size:var(--step-3)} .doc h2{font-size:var(--step-2);margin-top:2em} .doc h3{margin-top:1.6em}
 .doc table{margin:12px 0 24px} .doc .table-wrap{margin-bottom:8px} .doc code{font-family:var(--mono);font-size:.85em} .doc blockquote{border-left:4px solid var(--ink);margin:16px 0;padding:4px 0 4px 18px}
 .doc li{margin:4px 0} .doc p, .doc li{max-width:76ch}</style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="notice" role="note"><div class="wrap">Independent speculative study. Not a company, product, offer or investment solicitation. Generated from the project data on build.</div></div>
-<header class="site-header"><div class="wrap"><a class="brand" href="../index.html" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="140" height="22"></a>
-<nav class="site-nav" id="site-nav" aria-label="Primary" style="display:flex"><a href="../index.html">Presentation</a><a href="../workshop.html">Workshop</a><a href="../workshop.html#reports">All reports</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="../" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="140" height="22"></a>
+<nav class="site-nav" id="site-nav" aria-label="Primary" style="display:flex"><a href="../">Story</a><a href="../workshop.html">Workshop</a><a href="../data/">Data</a><a href="../study/">Study</a><a href="../licensing/">Licensing</a></nav></div></header>
 <main id="main" class="wrap doc"><h1 id="technical-documentation-and-acceptance-checks">Technical documentation and acceptance checks</h1>
 <p><em>As of 2026-12-02.</em></p>
 <h2 id="1-repository-layout">1. Repository layout</h2>
 <p><code>site/                 Static web application (deploy root)
-  index.html          Public presentation (brand, product, configurator, family, ownership, campaign)
+  index.html          Generated scroll story (seven beats; crawlable without JS)
+  presentation.html   Presentation (brand, product, configurator, family, ownership, campaign)
   workshop.html       Analytical workshop (12 sections)
+  study/              Generated study overview and report index
+  data/               Generated data dictionary, downloads and model citation
+  licensing/          Generated licensing and provenance record
   css/site.css        Design system
-  js/model.js         Financial engine (pure ES module; shared with Node tests)
+  css/story.css       Scroll-story layout and motion
+  css/pages.css       Study, data and licensing pages
+  js/model.js         Financial engine (pure ES module; shared with Node tests and Python reports)
   js/tco.js           Ownership-cost engine
   js/van-svg.js       Schematic vehicle drawings (visualization only)
   js/charts.js        Accessible SVG charts
   js/presentation.js  Presentation behaviour
   js/workshop.js      Workshop behaviour and URL-synchronised scenario state
+  js/story.js         Story behaviour: configurator, cost bridge, gates, lazy 3D
+  models/             Exported Web GLB of the concept van (geometry unchanged from Blender source)
+  vendor/             Pinned model-viewer bundle (UMD, loaded after LCP)
   data/*.json         Single source of truth: inputs, sources, benchmarks, risks, roadmap, TCO, vehicle, asset manifest
   img/ref/            Crops of the supplied reference boards
+  img/hero/           Rendered hero poster (AVIF/WebP)
+  img/og/             Generated per-route social cards
   brand/              Outlined wordmark SVGs
   fonts/              TeX Gyre Heros WOFF2 + licence
-  downloads/          Generated Excel workbook
+  downloads/          Generated Excel workbook, consolidated study and data CSVs
   reports/            Generated HTML reports (from docs/)
+  sitemap.xml         Generated route index
+  robots.txt          Generated crawl policy
 docs/                 Report sources (Markdown with {{placeholders}} filled from the model)
+templates/            HTML templates for the story, study, data and licensing pages
 tools/                Build and verification scripts
 tests/                Unit tests (node:test) and browser acceptance tests (Playwright + axe-core)
-assets-src/reference/ Supplied reference boards (unaltered)</code></p>
+assets-src/reference/ Supplied reference boards (unaltered)
+assets-src/fonts/     Source fonts used to build the brand and social cards
+assets/silver-kei-van/ Blender source for the exported GLB (not served)</code></p>
 <h2 id="2-build">2. Build</h2>
-<p>Requirements: Node ≥ 20, Python ≥ 3.11 with <code>openpyxl</code>, <code>Pillow</code>, <code>fonttools</code>, <code>brotli</code> and <code>markdown</code>, plus LibreOffice for workbook verification. The TeX Gyre fonts are needed only to rebuild the brand assets.</p>
+<p>Requirements: Node 22 and Python 3.12. Python dependencies are pinned in <code>requirements.txt</code> (openpyxl, Pillow, fonttools, brotli, Markdown) and the interpreter version in <code>.python-version</code>; install with <code>python -m pip install -r requirements.txt</code>. LibreOffice is needed only for <code>npm run verify:workbook</code>. The Blender source is not re-exported by the build; the GLB is committed.</p>
 <p><code>bash
-npm run build          # images, brand assets, workbook, reports
+npm ci                 # pinned dev dependencies (Playwright, axe-core)
+npm run build          # images, brand, workbook, reports, study markdown, CSVs, social cards, story and study pages
+npm test               # engine and data-integrity unit tests
+npm run e2e            # Playwright + axe across every route
 npm run serve          # http://localhost:8080</code></p>
-<p>The site is static and must be served over HTTP, because it loads JSON with <code>fetch</code>.</p>
+<p>The site is static and must be served over HTTP, because it loads JSON with <code>fetch</code>. The build is deterministic: CI rebuilds and fails on any <code>git diff</code> in generated files.</p>
 <h2 id="3-data-flow">3. Data flow</h2>
 <p><code>site/data/model-inputs.json</code> → <code>js/model.js</code> (browser and tests) and <code>tools/build_workbook.py</code> (Excel formulas). <code>tools/snapshot.mjs</code> runs the engine and feeds the report builder, so every number in <code>site/reports/</code> comes from the same model run as the website.</p>
 <h2 id="4-acceptance-checks">4. Acceptance checks</h2>
@@ -65,10 +103,16 @@ npm run serve          # http://localhost:8080</code></p>
 <td>3</td>
 <td>Rendered behaviour, responsive layout and accessibility</td>
 <td><code>npm run e2e</code></td>
-<td>No console errors; no horizontal overflow at 1366 and 390 px; configurator, scenario, slider and filter interactions change the dependent output; axe-core reports no serious or critical WCAG 2.1 A/AA violations</td>
+<td>No console errors or failed requests; no horizontal overflow at 1366, 390 and 360 px; configurator, story, scenario, slider and filter interactions change the dependent output; axe-core reports no serious or critical WCAG 2.1 A/AA violations on every route</td>
 </tr>
 <tr>
 <td>4</td>
+<td>Generated artifacts do not drift</td>
+<td><code>npm run build &amp;&amp; git diff --exit-code</code></td>
+<td>CI fails if any generated page, report, CSV or social card differs from the committed file</td>
+</tr>
+<tr>
+<td>5</td>
 <td>Reports have no unresolved placeholders</td>
 <td><code>npm run build</code></td>
 <td>Build fails on any unknown <code>{{placeholder}}</code></td>
@@ -82,14 +126,17 @@ npm run serve          # http://localhost:8080</code></p>
 <li>The workshop's scenario state (structure, case, regulatory scenario, tariffs, channel, MSRP, terminal value) is shared by every section and mirrored in the URL query (<code>?s=C&amp;c=upside&amp;r=B…</code>), so a scenario can be shared as a link.</li>
 <li>Market inputs, sensitivity sliders and TCO inputs recalculate the full model on the next animation frame.</li>
 <li>Source chips (e.g. <code>S07</code>) link to the registry rows; registry links open the original sources.</li>
+<li>The scroll story adds a colour, seating, battery, layout and wrap configurator with a live modelled price; a price toggle switches between modelled MSRP and break-even; a cost-bridge chart with tariff and battery levers recomputes from <code>model.js</code>; gate cards scroll horizontally with buttons and keyboard. The 3D viewer loads after the poster (LCP) and is only enhancement: the poster remains when WebGL or JavaScript is unavailable. Every beat's copy is prerendered in the HTML, so the argument is crawlable and readable without JavaScript.</li>
 </ul>
 <h2 id="6-accessibility-and-performance">6. Accessibility and performance</h2>
-<p>Semantic landmarks; a skip link; every control labelled; native radio and checkbox inputs behind visual swatches and segmented controls; 3 px focus rings; evidence classes always labelled in text; tables for all charted data; <code>prefers-reduced-motion</code> respected; no animation. No frameworks; about 60 KB of JavaScript plus the data files; images are lazy-loaded and sized.</p>
+<p>Semantic landmarks; one <code>h1</code> per route; a skip link; every control labelled; native radio and checkbox inputs behind visual swatches and segmented controls; 3 px focus rings; evidence classes always labelled in text; tables for all charted data; <code>prefers-reduced-motion</code> respected (reveals and auto-rotation disabled); no scroll-jacking; scroll-snap is limited to the sourced-stat section on narrow screens and released elsewhere. No frameworks; about 60 KB of JavaScript plus the data files for the presentation/workshop, plus a lazy 3D viewer; images are lazy-loaded, sized and served as AVIF/WebP. Key routes carry canonical URLs, Open Graph cards and JSON-LD; <code>sitemap.xml</code> and <code>robots.txt</code> are generated.</p>
 <h2 id="7-deployment">7. Deployment</h2>
-<p><code>.github/workflows/pages.yml</code> runs the unit tests and publishes <code>site/</code> to GitHub Pages on pushes to <code>main</code>. GitHub Pages for a private repository requires a plan that supports it, and Pages must be enabled in the repository settings (Source: GitHub Actions). No other deployment target is configured.</p>
+<p><code>.github/workflows/pages.yml</code> runs the unit tests and publishes the committed <code>site/</code> directory to GitHub Pages on pushes to <code>main</code> and on manual dispatch. It does not rebuild the site: <code>.github/workflows/ci.yml</code> rebuilds on every push and pull request and fails if generated files drift, so the deployed tree is always the verified tree. Pages must be enabled once in the repository settings with Source: GitHub Actions. No other deployment target is configured.</p>
 <h2 id="8-limitations">8. Limitations</h2>
 <ul>
 <li>The vehicle drawings are schematic SVGs. They are not CAD.</li>
 <li>Workbook sensitivity is driven by multiplier cells on the Inputs sheet. The web tornado is not replicated as an Excel data table.</li>
 <li>Reference imagery is low resolution (crops of 1536 × 1024 boards). Production imagery would need re-rendering.</li>
-</ul></main></body></html>
+</ul></main>
+<footer class="page-footer" style="max-width:880px;margin:0 auto"><p>Study and analysis: Hayden Lindley, independent market researcher — US urban mobility. Version 1.0.0, 2026-12-02. Licensed CC BY 4.0; code MIT. <a href="../study/">All reports</a> · <a href="../data/">Data and model</a> · <a href="../licensing/">Licensing</a></p></footer>
+</body></html>

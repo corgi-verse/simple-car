@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUT = ROOT / "site" / "reports"
 DATA = ROOT / "site" / "data"
+SITE = "https://corgi-verse.github.io/simple-car"
+AUTHOR = "Hayden Lindley"
+AUTHOR_ROLE = "Independent market researcher — US urban mobility"
 
 
 def load(name):
@@ -147,15 +150,36 @@ def build_context():
 
 
 TEMPLATE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — Simple Car</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css">
+<title>{title} — Simple Car</title>
+<meta name="description" content="{description}">
+<meta name="author" content="{author}">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Simple Car">
+<meta property="og:title" content="{title} — Simple Car">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{site}/img/og/report.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title} — Simple Car">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{site}/img/og/report.png">
+<meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Report","@id":"{canonical}","url":"{canonical}","name":"{json_title} — Simple Car","headline":"{json_title}","description":"{json_description}","datePublished":"{asof_iso}","version":"1.0.0","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","author":{{"@type":"Person","name":"{author}","jobTitle":"{role}"}},"publisher":{{"@type":"Organization","name":"Corgi-Verse"}},"isPartOf":{{"@id":"{site}/#study"}}}}</script>
 <style>.doc{{max-width:880px;padding:40px 0 80px}} .doc h1{{font-size:var(--step-3)}} .doc h2{{font-size:var(--step-2);margin-top:2em}} .doc h3{{margin-top:1.6em}}
 .doc table{{margin:12px 0 24px}} .doc .table-wrap{{margin-bottom:8px}} .doc code{{font-family:var(--mono);font-size:.85em}} .doc blockquote{{border-left:4px solid var(--ink);margin:16px 0;padding:4px 0 4px 18px}}
 .doc li{{margin:4px 0}} .doc p, .doc li{{max-width:76ch}}</style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="notice" role="note"><div class="wrap">Independent speculative study. Not a company, product, offer or investment solicitation. Generated from the project data on build.</div></div>
-<header class="site-header"><div class="wrap"><a class="brand" href="../index.html" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="140" height="22"></a>
-<nav class="site-nav" id="site-nav" aria-label="Primary" style="display:flex"><a href="../index.html">Presentation</a><a href="../workshop.html">Workshop</a><a href="../workshop.html#reports">All reports</a></nav></div></header>
-<main id="main" class="wrap doc">{body}</main></body></html>"""
+<header class="site-header"><div class="wrap"><a class="brand" href="../" aria-label="Simple Car home"><img src="../brand/simple-car-wordmark.svg" alt="Simple Car" width="140" height="22"></a>
+<nav class="site-nav" id="site-nav" aria-label="Primary" style="display:flex"><a href="../">Story</a><a href="../workshop.html">Workshop</a><a href="../data/">Data</a><a href="../study/">Study</a><a href="../licensing/">Licensing</a></nav></div></header>
+<main id="main" class="wrap doc">{body}</main>
+<footer class="page-footer" style="max-width:880px;margin:0 auto"><p>Study and analysis: Hayden Lindley, independent market researcher — US urban mobility. Version 1.0.0, {asof}. Licensed CC BY 4.0; code MIT. <a href="../study/">All reports</a> · <a href="../data/">Data and model</a> · <a href="../licensing/">Licensing</a></p></footer>
+</body></html>"""
 
 
 def render(md_text, ctx):
@@ -171,17 +195,82 @@ def render(md_text, ctx):
     return body, filled
 
 
+def first_paragraph(md_text):
+    lines = [l.strip() for l in md_text.splitlines()]
+    for i, l in enumerate(lines):
+        if l.startswith("#") or l.startswith("*") or l.startswith(">") or not l:
+            continue
+        if l.startswith("|") or l.startswith("-"):
+            continue
+        return re.sub(r"[*_`\[\]]", "", l)[:300]
+    return "Simple Car study report."
+
+
+def demote(md_text):
+    lines = []
+    for line in md_text.splitlines():
+        m = re.match(r"^(#{1,5})\s+(.*)$", line)
+        if m:
+            lines.append("#" + line)
+        else:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def write_study(ctx, docs):
+    parts = [
+        "# Simple Car: an independent speculative automotive venture study", "",
+        f"**Hayden Lindley** — {AUTHOR_ROLE}", "",
+        "Version 1.0.0 · model inputs dated 2026-12-02 · published 2026-12-02", "",
+        f"Canonical URL: {SITE}/ · Data: {SITE}/data/ · Licensing: {SITE}/licensing/", "",
+        "Licensed CC BY 4.0 (text, data, original imagery). Code MIT. Reference imagery excluded — see the licensing page. AI-assisted research and build.", "",
+        "> Simple Car is not a company, a product, an offer or an investment solicitation. Figures are modelled assumptions and scenario outputs, not quotations, measurements or forecasts.", "",
+        "## Contents", "",
+    ]
+    for md in docs:
+        title = md.read_text().splitlines()[0].lstrip("# ").strip()
+        parts.append(f"- {title}")
+    parts += ["", "---", ""]
+    for md in docs:
+        text = md.read_text()
+        lines = text.splitlines()
+        if lines and lines[0].startswith("# "):
+            title = lines[0][2:].strip()
+            text = "\n".join(lines[1:]).lstrip()
+        else:
+            title = md.stem
+        _, filled = render(text, ctx)
+        parts += [f"## {title}", "", demote(filled).strip(), "", "---", ""]
+    parts += [
+        "## Reuse and limitations", "",
+        "The JSON inputs, CSV exports, workbook and JavaScript engine are published so the argument can be checked and reused. They are modelled assumptions and scenario outputs: no supplier quotation exists; demand and share are desk-research hypotheses; mass, range and crash performance are targets; scenario B is a hypothetical vehicle class that does not exist in US law.", "",
+        f"Text, data and original imagery are licensed CC BY 4.0. Attribution: Lindley, Hayden (2026). *Simple Car: an independent speculative automotive venture study* (Version 1.0.0). Corgi-Verse. {SITE}/. Reference imagery supplied by third parties is excluded from that licence. The code in `site/js/` and `tools/` is MIT licensed. See {SITE}/licensing/ for the full provenance record.", "",
+    ]
+    out = ROOT / "site" / "downloads" / "simple-car-study.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(parts))
+    return out
+
+
 def main():
     ctx = build_context()
     OUT.mkdir(parents=True, exist_ok=True)
     built = 0
-    for md in sorted(DOCS.glob("*.md")):
+    docs = sorted(DOCS.glob("*.md"))
+    asof_iso = "2026-12-02"
+    for md in docs:
         text = md.read_text()
         title = text.splitlines()[0].lstrip("# ").strip()
         body, filled = render(text, ctx)
-        (OUT / (md.stem + ".html")).write_text(TEMPLATE.format(title=html.escape(title), body=body))
+        desc = first_paragraph(filled)
+        (OUT / (md.stem + ".html")).write_text(TEMPLATE.format(
+            title=html.escape(title), body=body, description=html.escape(desc, quote=True),
+            author=AUTHOR, role=AUTHOR_ROLE, canonical=f"{SITE}/reports/{md.stem}.html",
+            site=SITE, asof=ctx["asof"], asof_iso=asof_iso,
+            json_title=html.escape(title, quote=True), json_description=html.escape(desc, quote=True)))
         built += 1
-    print(f"rendered {built} reports to {OUT.relative_to(ROOT)}")
+    study = write_study(ctx, docs)
+    print(f"rendered {built} reports to {OUT.relative_to(ROOT)}; wrote {study.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

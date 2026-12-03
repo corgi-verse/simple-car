@@ -1,0 +1,12 @@
+scenario_id,structure,structure_name,case,tariff,regulatory,channel,required_msrp_usd,target_msrp_usd,floor_msrp_usd,breakeven_units_per_year,steady_units_per_year,total_equity_usd,npv_usd,irr_annual
+structure-A,A,Contract manufacturing,base,base,A,direct,34542.73,36938.94,25665.64,71377.73,18729.60,1420689110.41,-795780103.09,
+structure-B,B,Licensed architecture,base,base,A,direct,36045.17,38540.98,22975.50,48767.76,18729.60,1672691381.50,-985721470.96,
+structure-C,C,Joint development,base,base,A,direct,28943.01,30967.96,20792.63,21194.87,18729.60,690995738.79,-413987094.77,-0.52
+structure-D,D,North American assembly,base,base,A,direct,35378.03,37829.61,21581.65,40291.05,18729.60,1683435293.95,-994639658.37,
+structure-E,E,Fully independent,base,base,A,direct,40275.41,43051.69,21615.66,54784.61,18729.60,2668563157.28,-1493238396.88,
+case-downside,D,North American assembly,downside,base,A,direct,47388.35,50690.94,23985.92,82982.58,11237.76,2216359000.79,-1171648801.97,
+case-base,D,North American assembly,base,base,A,direct,35378.03,37829.61,21581.65,40291.05,18729.60,1683435293.95,-994639658.37,
+case-upside,D,North American assembly,upside,base,A,direct,30767.88,32902.02,20225.38,33038.13,24348.48,1389961685.47,-870336430.68,-0.47
+tariff-low,D,North American assembly,base,low,A,direct,34800.40,37213.68,21004.02,36962.02,18729.60,1629467434.15,-975117351.83,
+tariff-base,D,North American assembly,base,base,A,direct,35378.03,37829.61,21581.65,40291.05,18729.60,1683435293.95,-994639658.37,
+tariff-high,D,North American assembly,base,high,A,direct,36604.33,39137.21,22807.95,49816.49,18729.60,1797551656.70,-1035859928.89,

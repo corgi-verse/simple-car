@@ -1,0 +1,9 @@
+driver_id,label,adverse_required_msrp_usd,favourable_required_msrp_usd,span_usd
+volume,Sales volume ±25%,39999.17,32605.34,7393.83
+bom,Non-battery BOM ±15%,37341.03,33415.02,3926.01
+battery,Battery $/kWh ±25%,36577.56,34178.49,2399.06
+tariff,Tariffs: escalation vs relief,36604.33,34800.40,1803.93
+warranty,Warranty 5% vs 2% of revenue,36160.63,34998.76,1161.87
+price,Retail price ±10%,35378.03,35378.03,0
+overrun,Engineering overrun +50% vs none,35378.03,35378.03,0
+delay,Regulatory delay +4 quarters vs none,35378.03,35378.03,0

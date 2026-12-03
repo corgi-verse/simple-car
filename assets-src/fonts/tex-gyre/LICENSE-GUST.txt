@@ -1,0 +1,4 @@
+TeX Gyre Heros is distributed under the GUST Font License (GFL), a free license.
+Copyright 2007-2009 B. Jackowski and J. M. Nowacki (on behalf of TeX Users Groups).
+Files in this directory are unmodified fonts re-wrapped as WOFF2.
+See https://www.gust.org.pl/projects/e-foundry/licenses for the license text.

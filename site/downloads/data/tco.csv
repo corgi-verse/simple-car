@@ -1,0 +1,7 @@
+vehicle,price_usd,five_year_total_usd,per_mile_usd,monthly_payment_usd,depreciation_usd,interest_usd,energy_usd,insurance_usd,maintenance_usd,charger_usd
+Simple Car Van SR at modeled MSRP,27995,46961.84,0.94,539.53,21876.20,5124.44,3500.45,12810.75,2250,1400
+Simple Car Van SR at break-even MSRP,35378.03,53897.61,1.08,679.00,27487.30,6449.11,3500.45,12810.75,2250,1400
+"Simple Car Van at aspirational $18,995",18995,38507.06,0.77,369.51,15036.20,3509.65,3500.45,12810.75,2250,1400
+2027 Chevrolet Bolt LT,28995,47921.88,0.96,558.42,20896.50,5303.86,3912.27,14159.25,2250,1400
+2026 Hyundai Venue (gasoline),22650,41949.14,0.84,438.56,14416.50,4165.44,6306.45,12810.75,4250,0
+"Used compact sedan, ~3 years old (gasoline)",21000,43120.87,0.86,443.24,14040.00,6020.12,5924.24,12136.50,5000,0

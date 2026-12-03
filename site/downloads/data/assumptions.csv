@@ -1,0 +1,55 @@
+group,id,label,value,unit,class,confidence,sources,note
+Market,us_lv_sales,US new light-vehicle sales (2025),16200000,units/yr,source-estimate,high,S38,
+Market,under30k_share,"Share of new sales under $30,000 (2025)",0.15,share,source-estimate,medium,S22,
+Market,metro_share,Share of that demand in metropolitan areas,0.80,share,engineering,low,,Verify against Census MSA population and new-vehicle registration data.
+Market,body_acceptance,Buyers who would accept a tall microvan body,0.20,share,hypothetical,low,,Primary validation target of the customer study.
+Market,bev_acceptance,"Of those, buyers able and willing to own a BEV",0.35,share,hypothetical,low,S11; S40,EV share was ~6.5% of all sales in Q3 2026; the higher figure assumes home/workplace charging and short duty cycles.
+Market,fleet_tam,Historic US compact cargo-van demand,50000,units/yr,source-estimate,low,S39,"Transit Connect alone sold 34,596 in 2020; segment has had no US product since 2023."
+Market,fleet_bev_fit,Fleet demand suited to a short-range urban BEV,0.40,share,hypothetical,low,,
+Market,entrant_share,Attainable share of SAM for an unknown entrant at maturity,0.12,share,hypothetical,low,S12; S19,Aggressive for a new brand; Slate's 180k reservations indicate interest in cheap EVs but are not orders.
+Volume,ramp_y1,Production year 1 output vs steady state,0.40,share,engineering,medium,,
+Volume,ramp_y2,Production year 2 output vs steady state,0.75,share,engineering,medium,,
+Price,msrp_std,"Modeled MSRP, Standard Range (incl. destination)",27995,$,engineering,low,S20; S21,"Input, not a target. Required prices are calculated separately."
+Price,lr_premium,Long Range price premium,4000,$,creative,medium,,
+Price,lr_mix,Long Range share of production,0.40,share,hypothetical,low,,
+Price,fleet_discount,Fleet price discount vs MSRP,0.08,share,engineering,medium,,
+Price,aspirational_low,Aspirational entry price (low),14995,$,creative,high,,
+Price,aspirational_high,Aspirational entry price (high),18995,$,creative,high,,
+Vehicle,usable_fraction,Usable share of gross pack energy,0.93,share,engineering,medium,,
+Vehicle,consumption_wh_mi,Label-equivalent consumption,255,Wh/mi,engineering,low,,Tall body (est. CdA ~0.85 m²) penalises highway use; validate by simulation then test.
+Unit cost,battery_cost_kwh,"LFP pack cost, landed, non-China cells",105,$/kWh,source-estimate,medium,S09,"BNEF 2025: LFP $81/kWh global, China $84/kWh all chemistries, North America ~44% above China."
+Unit cost,logistics_inbound,Inbound logistics per vehicle,450,$/unit,engineering,low,,
+Unit cost,scrap_rate,Scrap and rework (share of material),0.01,share,engineering,medium,,
+Unit cost,warranty_rate,Warranty reserve (share of vehicle revenue),0.03,share,engineering,medium,,New entrants typically run above incumbent warranty rates of ~2–3%.
+Unit cost,recall_rate,Recall contingency (share of vehicle revenue),0.01,share,engineering,low,,
+Unit cost,claims_quarters,Quarters over which reserve is paid out,12,quarters,engineering,medium,,
+Channel,direct_cost_unit,Direct sales and delivery cost per retail unit,1100,$/unit,engineering,low,,
+Channel,outbound_unit,Outbound freight and pre-delivery per unit,850,$/unit,engineering,medium,,
+Channel,dealer_margin,Dealer partner margin (share of MSRP),0.06,share,engineering,medium,,
+Channel,dealer_support_unit,Manufacturer dealer support per retail unit,250,$/unit,engineering,low,,
+Fixed cost,ga_pre_q,G&A per quarter before SOP,6000000,$/qtr,engineering,low,,
+Fixed cost,ga_post_q,G&A per quarter after SOP,11000000,$/qtr,engineering,low,,
+Fixed cost,sustaining_eng_y,Sustaining engineering after SOP,30000000,$/yr,engineering,low,,
+Fixed cost,marketing_launch,Launch marketing (4 quarters before SOP),40000000,$,engineering,low,,
+Fixed cost,marketing_fixed_y,Ongoing brand marketing,12000000,$/yr,engineering,low,,
+Fixed cost,marketing_unit,Variable marketing per unit,350,$/unit,engineering,low,,
+Fixed cost,software_y,"Software, security and OTA operations",6000000,$/yr,engineering,low,S07,
+Fixed cost,insurance_y,Product liability insurance (fixed),4000000,$/yr,engineering,low,,
+Fixed cost,insurance_unit,Product liability insurance per unit,150,$/unit,engineering,low,,
+Fixed cost,service_network_y,"Service network, parts depots, support",18000000,$/yr,engineering,low,,
+Fixed cost,delay_cost_q,Cost per quarter of regulatory delay,9000000,$/qtr,engineering,low,,
+Fixed cost,parts_rev_vip_y,Parts revenue per vehicle in operation,140,$/vehicle/yr,engineering,low,,
+Fixed cost,parts_margin,Parts gross margin,0.30,share,engineering,low,,
+Capital,tooling_life_q,Tooling depreciation life,20,quarters,engineering,medium,,
+Capital,facility_life_q,Facility and equipment depreciation life,40,quarters,engineering,medium,,
+Capital,tooling_lead_q,Tooling spend window before SOP,6,quarters,engineering,medium,,
+Capital,facility_lead_q,Facility spend window before SOP,8,quarters,engineering,medium,,
+Working capital,inventory_days,Inventory (days of COGS),45,days,engineering,medium,,
+Working capital,ap_days,Payables (days of material purchases),45,days,engineering,medium,,
+Working capital,fleet_ar_days,Fleet receivables (days),30,days,engineering,medium,,
+Finance,tax_rate,Blended income tax rate,0.25,share,engineering,medium,,
+Finance,nol_limit,NOL usage limit (share of taxable income),0.80,share,verified,high,,Federal post-2017 NOL rule; state treatment varies.
+Finance,min_cash,Minimum cash balance,75000000,$,engineering,medium,,
+Finance,discount_rate,Discount rate (venture-risk adjusted),0.15,share/yr,engineering,low,,
+Finance,terminal_growth,Terminal growth (only if terminal value enabled),0,share/yr,engineering,low,,
+Finance,target_ebit_margin,Target steady-state EBIT margin for 'target price',0.06,share,engineering,medium,,

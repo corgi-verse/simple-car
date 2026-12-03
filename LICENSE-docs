@@ -1,0 +1,37 @@
+Simple Car study text, data and original imagery
+Copyright (c) 2026 Hayden Lindley
+
+The written study (docs/), the rendered reports (site/reports/), the study
+prose on the website, the JSON data in site/data/, the CSV exports in
+site/downloads/, and the original renders and diagrams in this repository are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+License: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material for any purpose, including commercial
+use, provided you give appropriate credit, provide a link to the license, and
+indicate if changes were made. Suggested attribution:
+
+  Lindley, Hayden (2026). "Simple Car: an independent speculative automotive
+  venture study" (Version 1.0.0). https://corgi-verse.github.io/simple-car/
+  Licensed CC BY 4.0.
+
+Exclusions and third-party material:
+- The two supplied reference boards in assets-src/reference/ and the crops
+  derived from them in site/img/ref/ are excluded from this license. Their
+  provenance is recorded in site/data/asset-manifest.json; rights remain with
+  the commissioning designer / original supplier. They are included as design
+  reference and are not relicensed here.
+- The 3D model in assets-src/models/silver-kei-van/ and the exported GLB are
+  released for reuse of the file under CC BY 4.0, but the underlying vehicle
+  design shown in it derives from the supplied concept reference; no design
+  rights in the vehicle are granted.
+- TeX Gyre Heros is used under the GUST Font License (see
+  assets-src/fonts/tex-gyre/LICENSE-GUST.txt and site/fonts/LICENSE-GUST.txt).
+- Cited third-party reports and articles remain the property of their
+  publishers. Only short factual extracts and links are used.
+
+The software (site/js, tools/, tests/, build scripts) is licensed under the
+MIT License; see LICENSE.

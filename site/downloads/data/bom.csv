@@ -1,0 +1,17 @@
+id,category,cost_usd,supplier,basis,connected_vehicle_scope
+biw,"Body-in-white (stamped steel, HSS/UHSS, joining)",1450,Stamping / body suppliers or in-house press shop,engineering,no
+closures,"Closures incl. two sliding doors, tailgate, mechanisms",650,Closure systems and latch suppliers,engineering,no
+paint,Paint and corrosion materials,250,Coatings suppliers,engineering,no
+glazing,Glazing,320,Automotive glass,engineering,no
+exterior,Exterior trim and LED lighting,600,Lighting and trim suppliers,engineering,no
+interior,"Seats (4, folding), trim, IP, headliner, flooring",1500,Seating and interior system suppliers,engineering,no
+restraints,"Restraints: airbags, belts, crash sensing",480,Occupant safety suppliers,engineering,no
+chassis,"Suspension, EPS steering, brakes, wheels, tires",1450,"Chassis, brake and tire suppliers",engineering,no
+edrive,"E-drive: ~70 kW motor, inverter, reducer",1250,E-axle suppliers,engineering,no
+charging,"On-board charger, NACS inlet, DC-DC converter",650,Power electronics suppliers,engineering,no
+thermal,Heat pump HVAC and battery thermal management,750,Thermal systems suppliers,engineering,no
+lv_electrical,"Harness, 12 V battery, body and gateway controllers",800,Wiring and electronics suppliers,engineering,yes
+hmi,"Cluster, 8-in display with phone projection, controls",400,Display and HMI suppliers,engineering,yes
+adas,"AEB/ADAS camera, radar and ECU (FMVSS 127)",450,ADAS suppliers,engineering,yes
+telematics,Telematics unit for safety recalls and OTA,120,Telematics suppliers (non-China/Russia; BIS rule),engineering,yes
+misc,"Fasteners, NVH, fluids, labels, misc.",400,Various,engineering,no
